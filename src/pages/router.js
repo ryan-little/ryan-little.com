@@ -13,6 +13,8 @@ const HOME_TITLE = document.title;
 let currentRoute = null;
 let onNavigateCallback = null;
 let onBackCallback = null;
+// True when the current page entry was pushed from the globe (so history.back() lands on it).
+let pushedFromGlobe = false;
 
 export function initRouter({ onNavigate, onBack }) {
     onNavigateCallback = onNavigate;
@@ -22,11 +24,14 @@ export function initRouter({ onNavigate, onBack }) {
         const route = event.state?.route || null;
         if (route && VALID_ROUTES.includes(route)) {
             currentRoute = route;
+            pushedFromGlobe = false;
             document.title = ROUTE_TITLES[route];
             document.documentElement.classList.add('page-open');
             onNavigateCallback(route, { fromPopState: true });
         } else {
+            if (!currentRoute) return; // already on the globe; nothing to transition
             currentRoute = null;
+            pushedFromGlobe = false;
             document.title = HOME_TITLE;
             document.documentElement.classList.remove('page-open');
             onBackCallback({ fromPopState: true });
@@ -41,6 +46,7 @@ export function navigateTo(route) {
     if (route === currentRoute) return;
 
     currentRoute = route;
+    pushedFromGlobe = true;
     document.title = ROUTE_TITLES[route];
     history.pushState({ route }, '', `/${route}`);
     document.documentElement.classList.add('page-open');
@@ -49,6 +55,13 @@ export function navigateTo(route) {
 
 export function navigateBack() {
     if (!currentRoute) return;
+    if (pushedFromGlobe) {
+        // Pop our own entry so browser Back doesn't land on a stale duplicate of home;
+        // the popstate handler performs the transition.
+        history.back();
+        return;
+    }
+    // Deep-linked entry: there is no globe entry behind us, so rewrite in place.
     currentRoute = null;
     document.title = HOME_TITLE;
     history.replaceState({ route: null }, '', '/');

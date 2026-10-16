@@ -1,13 +1,28 @@
 # Status
 
 **Phase:** Stable — maintenance only
-**Last updated:** 2026-08-17
+**Last updated:** 2026-10-16
 **Live:** https://ryan-little.com
 **Repo:** ryan-little/ryan-little.com
 
 ## Current State
 
 Fully deployed and stable. Three.js globe, SPA router, satellite transitions, shooting star minigame, and all 4 content pages live. Full audit done 2026-04-04 (48 issues fixed). Initial blocking JS ~11.4KB gzipped after the 2026-06-11 code-split; Three.js chunk (~131KB gzipped) loads async behind the spinner. Separate `/earth` ambient screensaver page (real-time-rotation globe, own Vite entry) — expanded 2026-06-17.
+
+## Recent Work (2026-10-16)
+
+Content re-audited against The Atlas, a performance pass, and a CSP tightening. No visual change intended.
+
+- **Resume and email removed from the site** (Ryan's call, 2026-10-16). The hero pill is LinkedIn and GitHub only. The PDF (`dl-r7x9k2.pdf`, a March 2026 file that still listed Little Hammer Labs), `download.js`, the About page "View Resume" button, both download handlers, the `robots.txt` disallow line, and the mailto icon are gone. Rationale: every application already carries a current tailored resume, so the site copy could only be redundant or stale, and the mailto handed the address to any headless scraper
+- **Blog nav removed for good.** ryanpdlittle.com retired 2026-10-13 and now 301s to ryan-little.com, so the mobile Blog tab opened a second copy of the homepage. `satellite5` dropped from the service worker precache and the satellite config comments
+- **Content:** Primal Chase card rewritten for the v2 arcade build live since 2026-09-26; Summit Register blurb no longer references the blog; Currently Studying names the three fall courses (no numbers or grades); `sitemap.xml` drops `/adventures` and carries fresh lastmod dates; `404.html` route list matches the router
+- **Font Awesome and Google Fonts removed.** Icons are an inline SVG sprite at the bottom of `index.html` (ten Font Awesome Free paths, CC BY 4.0, rendered via `icon(name)` in page-renderer.js and `.icon` in global.css; `content.json` icon fields are now bare names). Inter is a self-hosted variable woff2 latin subset in `public/fonts/`, preloaded, also used by `/earth`. Two third-party origins and ~260KB of font files gone from the critical path
+- **Homepage cloud texture 4096 → 2048** (`CLOUD_TEXTURE_URL_HOME`), ~1.1MB less per cold load. `/earth` keeps 4k/8k
+- **Eight content images resized** to ≤1600px (≤2000px for enlargeable portfolio images), WebP q82: 12.6MB → 7.2MB across the 33 referenced images. Three orphaned LHL images deleted
+- **CSP:** service worker registration moved into `main.js`, so `script-src` no longer needs `'unsafe-inline'`; `font-src` is `'self'`; cdnjs and Google origins removed
+- **Service worker:** offline navigation fallback matched `/index.html`, which was never a cache key; now matches the precached `/`. Cache bumped to `v2-6`
+- **Router:** `navigateBack()` now calls `history.back()` when the page entry was pushed from the globe, so browser Back no longer lands on a duplicate home entry and re-runs the satellite fade-in. Deep-linked entries keep the `replaceState` path. The popstate handler ignores a null route when already on the globe
+- **Deps:** vite 8.0.16 → 8.3.4 (clears three high dev-only audit findings), three 0.184 → 0.186. `scene.js` moved from the deprecated `THREE.Clock` to `THREE.Timer` (`connect(document)` handles tab visibility)
 
 ## Recent Work (2026-08-17)
 
@@ -16,7 +31,7 @@ Content refresh audited against The Atlas, plus a CI bump. No code changes — `
 - **Added two Penn State portfolio pieces** at the top of the GIS section: the published **California Wildfires Since 2000 StoryMap** (link + cover image, captured headless from the live page at 1600x890 WebP) and the **Wildfire Structure Risk Tool** (GEOG 485 final: arcpy toolbox, DEM slope + LANDFIRE fuel reclass, 100 ft defensible space radius, Idyllwild test area). The risk tool has no image — its ArcGIS Pro outputs live on the Windows machine
 - **Removed Little Hammer Labs entirely** — the portfolio card and its DGA Transcriber sub-item, the About page "Building" card, and the schema.org person description in `index.html`. LHL was archived in the vault 2026-08-12 as dormant. `lhl-logo.webp`, `dgatranscribericon.webp` and `lhlhammer_transback.webp` are now orphaned in `public/images/`
 - **About: "Building" → "Currently Studying"** (graduation-cap icon) — Penn State Graduate Certificate in Spatial Data Science, the two finished courses, and the credits carrying into the M.S. Kept as the third card so the `sections.slice(0, 3)` grid layout holds. No grades, no course numbers, per Ryan
-- **Development section restructured:** the "Personal Sites" paired card became a **"Writing"** paired card holding **Pyrogeography** and **Summit Register**, both described as in preparation with no outbound links (neither publication is public yet). `ryan-little.com` split out as its own item; `ryanpdlittle.com` no longer appears as a portfolio entry, though the Blog nav link still points there since it's still publishing weekly
+- **Development section restructured:** the "Personal Sites" paired card became a **"Writing"** paired card holding **Pyrogeography** and **Summit Register**, both described as in preparation with no outbound links (neither publication is public yet). `ryan-little.com` split out as its own item; `ryanpdlittle.com` no longer appears as a portfolio entry (the Blog nav link was removed 2026-10-16 after the blog retired)
 - **CI:** `deploy.yml` off Node 20 and deprecated action majors (checkout@v6, setup-node@v7 on Node 22, configure-pages@v6, upload-pages-artifact@v5, deploy-pages@v5)
 - Adventures page left untouched — Ryan is considering removing it, so the missing 2026 trips (Zion, the World Cup weekend, Whitney) and the 12 countries / 22 national parks counters were deliberately not updated. The vault's Travel History recount gets 9 and 9
 
@@ -63,11 +78,11 @@ Major feature pass on the **`/earth` ambient screensaver** (separate entry; home
 - Content polish (audited 2026-06-11 — all 33 referenced images exist on disk; spain_portugal/rocky_mountain "missing images" item was stale):
   - `rocky-mountain` description is the thinnest entry — no named trail/summit/landmark
   - `japan` entry uses `osaka_headshot.webp` but Osaka isn't in its location list ("Tokyo, Kyoto, Hiroshima, Nara")
-  - `lhlhammer_transback.webp`, `lhl-logo.webp` and `dgatranscribericon.webp` are orphaned in public/images/ (unreferenced since the 2026-08-17 LHL removal)
   - About page: `wateringreenland.webp` captioned as professional remote-sensing work — could read as CACI-specific
-- **Adventures page: decision pending.** Ryan is considering removing it (2026-08-17). Until that's settled it stays as-is, stale: no 2026 trips, and counters claiming 12 countries / 22 national parks the vault can't support
+- **Adventures page: hidden, kept.** Ryan is refreshing Travel History to feed it. When it comes back: national parks counter 14 → 16, add Zion (Mar 2026), Bay Area (Jun 2026), Italy (Aug–Sep 2026) panels, and re-add `adventures` to the router, sitemap, 404.html, and satellite config
 - **Wildfire Structure Risk Tool needs a map image.** Everything else in the GIS section has one. A risk-scored structure export from ArcGIS Pro would do it; the project files are on the Windows machine
-- **Writing card links.** Pyrogeography and Summit Register are named without links because neither is public. Add `link` fields once they launch (`pyrogeography.substack.com` is reserved; Summit Register's URL is unset)
+- **Writing card links.** Pyrogeography and Summit Register are named without links because neither has published. Add `link` fields once posts exist (`pyrogeography.substack.com` and `summitregister.substack.com`)
+- **Cloudflare cache rule** for `/textures/*`, `/images/*`, `/assets/*`, `/fonts/*`: GitHub Pages sends `max-age=600`, so ~4MB of textures revalidates every ten minutes. Dashboard change, not code
 
 ## Someday / Maybe
 

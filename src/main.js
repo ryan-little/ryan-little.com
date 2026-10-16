@@ -1,13 +1,6 @@
 import './styles/global.css';
 import { initRouter, navigateTo } from './pages/router.js';
 import { renderPage } from './pages/page-renderer.js';
-import { downloadResume } from './download.js';
-
-// External links for satellites that don't have in-app pages
-// 'blog' temporarily removed (2026-08-20) alongside its satellite — restore both together.
-const EXTERNAL_SATELLITES = {
-    // blog: 'https://ryanpdlittle.com',
-};
 
 // Set once the dynamically imported Three.js scene has fully booted.
 // Until then, navigation falls back to instant DOM-only page show/hide.
@@ -87,10 +80,6 @@ document.querySelectorAll('.mobile-nav-item').forEach(btn => {
     btn.addEventListener('click', () => {
         const route = btn.dataset.route;
         if (!route) return;
-        if (EXTERNAL_SATELLITES[route]) {
-            window.open(EXTERNAL_SATELLITES[route], '_blank', 'noopener');
-            return;
-        }
         navigateTo(route);
     });
 });
@@ -115,10 +104,6 @@ async function initGlobe() {
     await sceneBoot.populateScene({
         // Connect satellite clicks to router
         onSatelliteClick: (pageId, satellite) => {
-            if (EXTERNAL_SATELLITES[pageId]) {
-                window.open(EXTERNAL_SATELLITES[pageId], '_blank', 'noopener');
-                return;
-            }
             lastClickedSatellite = satellite;
             lastClickedSatelliteId = pageId;
             navigateTo(pageId);
@@ -136,27 +121,9 @@ initGlobe().catch((err) => {
     showFatalError('Something went wrong loading the site. Please try refreshing.');
 });
 
-// Setup hero link handlers after DOM is ready
-function setupHeroLinks() {
-    // Assemble email href at runtime to avoid scraper exposure
-    const emailLink = document.querySelector('[data-email-user]');
-    if (emailLink) {
-        const addr = emailLink.dataset.emailUser + '@' + emailLink.dataset.emailDomain;
-        emailLink.href = 'mailto:' + addr;
-    }
-
-    const resumeLink = document.querySelector('[data-resume-path]');
-    if (resumeLink) {
-        resumeLink.style.cursor = 'pointer';
-        resumeLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            downloadResume(resumeLink.dataset.resumePath + resumeLink.dataset.resumeExt);
-        });
-    }
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupHeroLinks);
-} else {
-    setupHeroLinks();
+// Service worker: registered here rather than inline so the CSP can drop 'unsafe-inline'
+if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js');
+    });
 }

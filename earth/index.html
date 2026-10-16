@@ -8,7 +8,15 @@
     <link rel="icon" type="image/png" href="/images/earthsprite.png">
     <link rel="icon" type="image/webp" href="/images/earthsprite.webp">
     <link rel="apple-touch-icon" href="/images/earthsprite.webp">
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 300 700;
+            font-display: swap;
+            src: url('/fonts/inter-latin.woff2') format('woff2');
+        }
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
         #scene-container { position: fixed; inset: 0; }
