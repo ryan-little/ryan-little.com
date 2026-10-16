@@ -1,12 +1,16 @@
 import contentData from '../data/content.json';
 import { navigateBack } from './router.js';
-import { downloadResume } from '../download.js';
 
 function esc(str) {
     if (!str) return '';
     const el = document.createElement('span');
     el.textContent = String(str);
     return el.innerHTML;
+}
+
+// Inline SVG icon from the sprite in index.html (ids are icon-<name>)
+function icon(name) {
+    return `<svg class="icon" aria-hidden="true"><use href="#icon-${esc(name)}"/></svg>`;
 }
 
 // Remap v1 asset paths to v2 public paths
@@ -55,14 +59,6 @@ export function renderPage(route, satelliteId = null) {
     // Back button handler
     container.querySelectorAll('.back-button').forEach(btn => {
         btn.addEventListener('click', () => navigateBack());
-    });
-
-    container.querySelectorAll('[data-resume-link]').forEach(link => {
-        link.style.cursor = 'pointer';
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            downloadResume(link.dataset.resumeLink);
-        });
     });
 
     // Animate counters
@@ -129,7 +125,7 @@ function renderAbout(data, satelliteImg) {
     const sectionCard = s => `
         <div class="section-card">
             <div class="section-header">
-                <i class="${esc(s.icon)}"></i>
+                ${icon(s.icon)}
                 <h3>${esc(s.title)}</h3>
             </div>
             <div class="section-content">
@@ -151,13 +147,6 @@ function renderAbout(data, satelliteImg) {
                 ${satelliteImg ? `<img src="${satelliteImg}" alt="Satellite" class="page-satellite">` : ''}
                 <h2>${esc(data.title)}</h2>
                 <p>${esc(data.subtitle)}</p>
-                ${data.resumeLink ? `
-                    <div class="about-resume">
-                        <a data-resume-link="${data.resumeLink}" class="resume-link">
-                            <i class="fas fa-file-alt"></i> View Resume
-                        </a>
-                    </div>
-                ` : ''}
             </div>
             <div class="page-content">
                 ${data.headshot ? `
@@ -189,7 +178,7 @@ function renderPortfolio(data, satelliteImg) {
                 ${data.sections.map(section => `
                     <div class="portfolio-section">
                         <div class="section-header">
-                            <i class="${esc(section.icon)}"></i>
+                            ${icon(section.icon)}
                             <h3>${esc(section.title)}</h3>
                         </div>
                         <div class="portfolio-grid">
@@ -203,7 +192,7 @@ function renderPortfolio(data, satelliteImg) {
                                                 <p>${esc(site.description)}</p>
                                                 <div class="portfolio-links">
                                                     ${site.link ? `<a href="${esc(site.link)}" target="_blank" rel="noopener" class="portfolio-link">Visit →</a>` : ''}
-                                                    ${site.github ? `<a href="${esc(site.github)}" target="_blank" rel="noopener" class="portfolio-link github-link"><i class="fab fa-github"></i> GitHub</a>` : ''}
+                                                    ${site.github ? `<a href="${esc(site.github)}" target="_blank" rel="noopener" class="portfolio-link github-link">${icon('github')} GitHub</a>` : ''}
                                                 </div>
                                             </div>
                                         `).join('')}
@@ -218,7 +207,7 @@ function renderPortfolio(data, satelliteImg) {
                                             <p>${esc(item.description)}</p>
                                             <div class="portfolio-links">
                                                 ${item.link ? `<a href="${esc(item.link)}" target="_blank" rel="noopener" class="portfolio-link">Visit →</a>` : ''}
-                                                ${item.github ? `<a href="${esc(item.github)}" target="_blank" rel="noopener" class="portfolio-link github-link"><i class="fab fa-github"></i> GitHub</a>` : ''}
+                                                ${item.github ? `<a href="${esc(item.github)}" target="_blank" rel="noopener" class="portfolio-link github-link">${icon('github')} GitHub</a>` : ''}
                                             </div>
                                         </div>
                                     ` : `
@@ -226,7 +215,7 @@ function renderPortfolio(data, satelliteImg) {
                                         <p>${esc(item.description)}</p>
                                         <div class="portfolio-links">
                                             ${item.link ? `<a href="${esc(item.link)}" target="_blank" rel="noopener" class="portfolio-link">Visit →</a>` : ''}
-                                            ${item.github ? `<a href="${esc(item.github)}" target="_blank" rel="noopener" class="portfolio-link github-link"><i class="fab fa-github"></i> GitHub</a>` : ''}
+                                            ${item.github ? `<a href="${esc(item.github)}" target="_blank" rel="noopener" class="portfolio-link github-link">${icon('github')} GitHub</a>` : ''}
                                         </div>
                                     `}
                                     ${(item.subItems || []).map(sub => `
@@ -291,9 +280,9 @@ function renderAdventures(data, satelliteImg) {
                         <div class="adventure-card${panel.isPlaceholder ? ' placeholder' : ''}">
                             ${panel.image ? `
                                 <img src="${img(panel.image.webp)}" alt="${esc(panel.image.alt)}" loading="lazy" class="adventure-image">
-                                <div class="adventure-image-placeholder" style="display:none"><i class="fas fa-camera"></i><span>Photo coming soon</span></div>
+                                <div class="adventure-image-placeholder" style="display:none">${icon('camera')}<span>Photo coming soon</span></div>
                             ` : (!panel.isPlaceholder ? `
-                                <div class="adventure-image-placeholder"><i class="fas fa-camera"></i><span>Photo coming soon</span></div>
+                                <div class="adventure-image-placeholder">${icon('camera')}<span>Photo coming soon</span></div>
                             ` : '')}
                             <div class="adventure-info">
                                 <h4>${esc(panel.title)}</h4>

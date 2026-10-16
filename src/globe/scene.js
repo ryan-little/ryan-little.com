@@ -2,7 +2,9 @@ import * as THREE from 'three';
 
 let scene, camera, renderer;
 let animationId = null;
-const clock = new THREE.Clock();
+// THREE.Timer replaces the deprecated Clock (r186). connect(document) zeroes the
+// delta while the tab is hidden and resets on return, so no manual stop/start.
+const timer = new THREE.Timer();
 
 const updateCallbacks = [];
 
@@ -32,9 +34,12 @@ export function initScene(container) {
     };
     window.addEventListener('resize', onResize);
 
-    function animate() {
+    timer.connect(document);
+
+    function animate(timestamp) {
         animationId = requestAnimationFrame(animate);
-        const delta = Math.min(clock.getDelta(), 0.1);
+        timer.update(timestamp);
+        const delta = Math.min(timer.getDelta(), 0.1);
 
         for (const cb of updateCallbacks) cb(delta);
         renderer.render(scene, camera);
@@ -47,17 +52,15 @@ export function initScene(container) {
             if (animationId !== null) {
                 cancelAnimationFrame(animationId);
                 animationId = null;
-                clock.stop();
             }
         } else {
             if (animationId === null) {
-                clock.start();
                 animate();
             }
         }
     });
 
-    return { scene, camera, renderer, clock };
+    return { scene, camera, renderer, timer };
 }
 
 export function getScene() { return scene; }

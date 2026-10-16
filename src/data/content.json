@@ -209,7 +209,7 @@
       {
         "id": "gis-projects",
         "title": "GIS Projects",
-        "icon": "fas fa-map",
+        "icon": "map",
         "items": [
           {
             "title": "California Wildfire StoryMap",
@@ -313,11 +313,11 @@
       {
         "id": "web-development",
         "title": "Development",
-        "icon": "fas fa-laptop-code",
+        "icon": "laptop-code",
         "items": [
           {
             "title": "Primal Chase",
-            "description": "A browser-based survival game in vanilla JavaScript, no framework and no libraries. Play as a hunted predator managing heat, fatigue, thirst, and hunger across a day/night cycle while outrunning hunters that never stop.",
+            "description": "A real-time top-down arcade survival game in vanilla JavaScript, no framework and no libraries. Play as a big cat tracked across seven biomes by persistence hunters who never stop, balancing heat, stamina, thirst, and hunger through day and night and choosing an upgrade each dawn.",
             "link": "https://primalchase.com",
             "github": "https://github.com/ryan-little/primal-chase",
             "image": {
@@ -341,7 +341,7 @@
               },
               {
                 "title": "Summit Register",
-                "description": "Trail reports from Southern California and the Sierra: routes, conditions, GPS data, and what a peak is actually like to climb. In preparation, carrying over the reports currently published on ryanpdlittle.com."
+                "description": "Trail reports from Southern California and the Sierra: routes, conditions, GPS data, and what a peak is actually like to climb. In preparation, launching once a backlog of reports is ready."
               }
             ]
           },
@@ -432,7 +432,7 @@
       {
         "id": "background",
         "title": "Background",
-        "icon": "fas fa-compass",
+        "icon": "compass",
         "content": [
           "Geography has been part of how I read the world since growing up in San Diego, with desert to the east, mountains to the north, and ocean to the west.",
           "I studied it at UC Santa Barbara, earning a B.A. in Geography with an emphasis in Geographic Information Science and a 3.5 major GPA. Strongest coursework: a three-quarter remote sensing sequence, air photo interpretation through Landsat, LiDAR, and MODIS in QGIS, finishing in R, plus a course on optimization methods for network and location-allocation problems."
@@ -446,7 +446,7 @@
       {
         "id": "professional",
         "title": "Professional",
-        "icon": "fas fa-briefcase",
+        "icon": "briefcase",
         "content": [
           "Quality control geospatial analyst at CACI, supporting a federal geospatial data program, remote from San Diego.",
           "I run feature-level QC and validation on transportation, hydrography, structures, land cover, and geonames data in ArcGIS Pro, checking it against contract accuracy and attribution standards before it ships. I also give structured technical feedback and training to 20+ technicians, and run a recurring Q&A and mentorship group on ArcGIS Pro workflows and spec interpretation."
@@ -460,17 +460,18 @@
       {
         "id": "education",
         "title": "Currently Studying",
-        "icon": "fas fa-graduation-cap",
+        "icon": "graduation-cap",
         "content": [
           "Working toward a Graduate Certificate in Spatial Data Science at Penn State, through the World Campus while working full time.",
           "Coursework so far has covered GIS programming and automation with Python and arcpy, and cartography and visualization. Both produced the wildfire projects in my portfolio.",
+          "Current courses cover geovisual analytics, geographic information analysis, and geospatial system analysis and design.",
           "All fifteen credits carry into Penn State's M.S. in Spatial Data Science, which I plan to start once the certificate confers."
         ]
       },
       {
         "id": "skills",
         "title": "Skills",
-        "icon": "fas fa-tools",
+        "icon": "tools",
         "content": [
           "Languages: Python, R, SQL, JavaScript, HTML & CSS",
           "GIS Tools: ArcGIS Pro, ArcMap, ArcGIS Online, ArcGIS StoryMaps, QGIS",
@@ -480,14 +481,13 @@
       {
         "id": "outside",
         "title": "Outside of Work",
-        "icon": "fas fa-mountain",
+        "icon": "mountain",
         "content": [
           "Hiker and traveler, 16 countries and counting, with a strong preference for national parks and places that take some effort to reach.",
           "Also into soccer, building computers, server tinkering, and web development.",
           "Open to geospatial analyst opportunities. Reach out via LinkedIn or email."
         ]
       }
-    ],
-    "resumeLink": "/dl-r7x9k2.pdf"
+    ]
   }
 }

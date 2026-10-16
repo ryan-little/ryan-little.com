@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ryan-little-v2-5';
+const CACHE_NAME = 'ryan-little-v2-6';
 
 const PRECACHE_URLS = [
     '/',
@@ -9,8 +9,8 @@ const PRECACHE_URLS = [
     '/satellites/satellite2.webp',
     '/satellites/satellite3.webp',
     '/satellites/satellite4.webp',
-    '/satellites/satellite5.webp',
     '/shootingstar.webp',
+    '/fonts/inter-latin.woff2',
 ];
 
 self.addEventListener('install', event => {
@@ -44,10 +44,11 @@ self.addEventListener('fetch', event => {
     if (event.request.method !== 'GET') return;
     if (!event.request.url.startsWith(self.location.origin)) return;
 
-    // Network-first for navigation so index.html is always fresh after a deploy
+    // Network-first for navigation so index.html is always fresh after a deploy.
+    // Offline fallback is the precached '/' entry (there is no '/index.html' key).
     if (event.request.mode === 'navigate') {
         event.respondWith(
-            fetch(event.request).catch(() => caches.match('/index.html'))
+            fetch(event.request).catch(() => caches.match('/'))
         );
         return;
     }

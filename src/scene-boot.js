@@ -9,7 +9,7 @@ import { getCurrentRoute } from './pages/router.js';
 import { initShootingStars } from './game/shooting-star.js';
 import { initMinigame } from './game/minigame.js';
 import { scheduleCloudRefresh } from './cloud-schedule.js';
-import { CLOUD_TEXTURE_URL } from './constants.js';
+import { CLOUD_TEXTURE_URL_HOME } from './constants.js';
 
 export { transitionToPage, transitionToGlobe } from './pages/transition.js';
 
@@ -19,8 +19,8 @@ export function startRenderer(container) {
 
 export async function populateScene({ onSatelliteClick }) {
     createStarfield();
-    await Promise.all([createGalaxies(), createEarth({ cloudUrl: CLOUD_TEXTURE_URL })]);
-    scheduleCloudRefresh(() => refreshCloudTexture(CLOUD_TEXTURE_URL));
+    await Promise.all([createGalaxies(), createEarth({ cloudUrl: CLOUD_TEXTURE_URL_HOME })]);
+    scheduleCloudRefresh(() => refreshCloudTexture(CLOUD_TEXTURE_URL_HOME));
     await createSatellites();
     await initShootingStars();
     initMinigame({

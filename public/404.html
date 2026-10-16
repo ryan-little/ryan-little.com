@@ -6,7 +6,7 @@
     <script>
         // GitHub Pages SPA redirect: store the path and redirect to index
         var path = window.location.pathname.replace(/^\//, '').replace(/\/$/, '');
-        if (path && ['about', 'portfolio', 'adventures', 'trees'].includes(path)) {
+        if (path && ['about', 'portfolio', 'trees'].includes(path)) {
             sessionStorage.setItem('spa-redirect', path);
         }
         window.location.replace('/');

@@ -8,7 +8,7 @@ Space-themed personal portfolio. 3D Earth globe with orbiting satellite navigati
 - **3D:** Three.js r184
 - **Styles:** CSS Grid + custom properties
 - **Hosting:** GitHub Pages (static build from `dist/`)
-- **Fonts:** Inter (Google Fonts), Font Awesome 6.4
+- **Fonts:** Inter variable (self-hosted latin subset, `public/fonts/`); icons are an inline SVG sprite in `index.html` (Font Awesome Free paths, CC BY 4.0)
 - **Images:** WebP
 
 ## Commands
@@ -25,7 +25,6 @@ npm run preview  # Preview production build locally
 src/
   main.js              # Entry point; router/nav/hero boot immediately; tracks lastClickedSatellite
   scene-boot.js        # All Three.js bootstrap, loaded via dynamic import() from main.js
-  download.js          # Shared resume blob-download helper
   constants.js         # Shared constants
   globe/               # Three.js 3D scene
     scene.js           # Renderer, camera, render loop, onUpdate(), animateCamera()
@@ -50,8 +49,9 @@ src/
   data/
     content.json       # All page content (v1 format; paths remapped at render time)
 public/                # Static assets copied verbatim to dist/
-  textures/            # NASA Blue Marble (day, 239KB) + Black Marble (night, 794KB)
-  satellites/          # satellite1-4.webp
+  fonts/               # inter-latin.woff2 (variable, 300-700)
+  textures/            # NASA Blue Marble (day) + Black Marble (night), 4096×2048; 8k variants for /earth
+  satellites/          # satellite1-4.webp (1-3 in orbit; 4 is the hidden Adventures satellite)
   galaxies/            # galaxy1-26.webp (cropped from spritesheet)
   images/              # Content images (WebP)
   404.html             # GitHub Pages SPA deep-link redirect

@@ -38,8 +38,8 @@
 
 ## Typography
 
-- Font family: Inter (loaded from Google Fonts)
-- Icons: Font Awesome 6.4 (CDN)
+- Font family: Inter, self-hosted variable woff2 (latin subset) in `public/fonts/`
+- Icons: inline SVG sprite at the bottom of `index.html`; render with `icon(name)` in page-renderer.js or `<svg class="icon"><use href="#icon-name"/></svg>`. No icon fonts, no CDN
 - Satellite labels: 1.1rem, font-weight 600
 
 ## Animation Specs
