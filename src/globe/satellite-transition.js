@@ -12,9 +12,39 @@ export const OTHER_FADE_DURATION = 0.35;       // seconds — non-clicked satell
 export const STAGGER_INTERVAL = 0.12;          // seconds — delay between each satellite's fade
 export const ENTRANCE_MOVE_DURATION = 0.7;     // seconds — returning satellite reverse animation
 
+// Abort any in-flight exit or entrance animation so a new transition starts from a clean state.
+// An exit's onComplete is called so the promise awaiting it resolves instead of hanging.
+function cancelSatelliteTransitions() {
+    const exit = satState.exitTransition;
+    const entrance = satState.entranceTransition;
+    if (!exit && !entrance) return;
+
+    satState.exitTransition = null;
+    satState.entranceTransition = null;
+    satState.entranceStartTime = null;
+    if (satState.returnedIndex >= 0) {
+        labelElements[satState.returnedIndex].style.animation = '';
+        satState.returnedIndex = -1;
+    }
+    satState.isHoverPaused = false;
+    satState.hoveredSatellite = null;
+
+    // Both animations leave the moving sprite at a non-orbit scale
+    for (let i = 0; i < satellites.length; i++) {
+        const d = satellites[i].userData;
+        satellites[i].scale.set(d.baseSize * d.aspect, d.baseSize, 1);
+    }
+    if (exit) {
+        const d = satellites[exit.clickedIndex].userData;
+        satellites[exit.clickedIndex].material.rotation = d.angle + Math.PI;
+        exit.onComplete();
+    }
+}
+
 // Animate satellites out: clicked one scales up + moves to page image position, others reverse-stagger fade
 // targetRect: DOMRect from measuring the .page-satellite element's position (optional)
 export function animateSatelliteExit(clickedSatellite, targetRect = null) {
+    cancelSatelliteTransitions();
     return new Promise((resolve) => {
         const clickedIndex = clickedSatellite ? satellites.indexOf(clickedSatellite) : -1;
 
@@ -79,6 +109,7 @@ export function animateSatelliteExit(clickedSatellite, targetRect = null) {
 // Fade satellites back in with stagger (like initial load)
 // sourceRect: if provided, the returning satellite reverse-animates from this screen position
 export function fadeInSatellites(sourceRect = null) {
+    cancelSatelliteTransitions();
     satState.isPaused = false;
     satState.entranceStartTime = performance.now();
 

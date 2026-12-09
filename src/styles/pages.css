@@ -256,7 +256,7 @@
     /* 320px min caps this at 2 columns within the ~812px card body, so pairs
        (condor/owl, kernel/Euclidean) sit side by side and larger sets (4 images)
        wrap into clean rows instead of an odd column stranding one image alone. */
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 1rem;
     margin-top: 0.75rem;
 }

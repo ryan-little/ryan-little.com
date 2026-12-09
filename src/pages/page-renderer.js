@@ -93,9 +93,10 @@ function openLightbox(src, alt) {
     img.className = 'lightbox-image';
     overlay.appendChild(img);
 
-    overlay.addEventListener('click', () => {
+    overlay.addEventListener('click', (e) => {
+        e.stopPropagation(); // keep the closing click from reaching the window-level satellite handler
         overlay.classList.add('closing');
-        overlay.addEventListener('animationend', () => overlay.remove());
+        overlay.addEventListener('animationend', () => overlay.remove(), { once: true });
     });
     document.body.appendChild(overlay);
     requestAnimationFrame(() => overlay.classList.add('visible'));
