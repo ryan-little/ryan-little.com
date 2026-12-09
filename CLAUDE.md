@@ -1,11 +1,11 @@
 # ryan-little.com
 
-Space-themed personal portfolio. 3D Earth globe with orbiting satellite navigation and a shooting star minigame. Vite 8 + vanilla JS/CSS + Three.js r184, deployed to GitHub Pages.
+Space-themed personal portfolio. 3D Earth globe with orbiting satellite navigation and a shooting star minigame. Vite 8 + vanilla JS/CSS + Three.js r186, deployed to GitHub Pages.
 
 ## Stack
 
-- **Build:** Vite 8 (Rolldown), vanilla ES modules, no framework. Three.js is code-split behind a dynamic import (`src/scene-boot.js`) — initial blocking JS ~11KB gzip
-- **3D:** Three.js r184
+- **Build:** Vite 8 (Rolldown), vanilla ES modules, no framework. Three.js is code-split behind a dynamic import (`src/scene-boot.js`) — initial blocking JS ~12KB gzip
+- **3D:** Three.js r186
 - **Styles:** CSS Grid + custom properties
 - **Hosting:** GitHub Pages (static build from `dist/`)
 - **Fonts:** Inter variable (self-hosted latin subset, `public/fonts/`); icons are an inline SVG sprite in `index.html` (Font Awesome Free paths, CC BY 4.0)
@@ -14,9 +14,9 @@ Space-themed personal portfolio. 3D Earth globe with orbiting satellite navigati
 ## Commands
 
 ```bash
-npm run dev      # Dev server on localhost:3000
-npm run build    # Production build → dist/
-npm run preview  # Preview production build locally
+npm run dev      # Dev server on localhost:8500 (strictPort, no auto-open)
+npm run build    # Production build → dist/ (also emits about/portfolio/trees.html)
+npm run preview  # Preview production build on localhost:8501
 ```
 
 ## Project Structure
@@ -32,13 +32,15 @@ src/
     satellites.js      # Satellite sprites, XY-plane orbits, HTML labels, raycasting, glow
     starfield.js       # 9,000 star particles (ShaderMaterial, power distribution, Milky Way band)
     galaxies.js        # 26 galaxy/nebula sprites on sky sphere with anti-clustering
-    lighting.js        # Real-time sun position from UTC
+    astro.js           # Pure sun/moon position math (Astronomical Almanac low precision), runs under plain node
+    lighting.js        # Sun direction in Earth object space, from astro.js
   game/                # Shooting star minigame
     minigame.js        # State machine: idle → countdown → active → ending → cooldown
     shooting-star.js   # Object pool of 60 shooting stars, edge-spawning
     scoring.js         # Score, combos, localStorage high score
   pages/               # Content pages
-    router.js          # SPA router (History API + 404.html GitHub Pages redirect)
+    routes.js          # Route list + titles, shared by the router and the build (no DOM, no node imports)
+    router.js          # SPA router (History API; 404.html redirect is the fallback for unknown paths)
     transition.js      # Satellite exit/entrance animations + page crossfade
     page-renderer.js   # Renders 4 pages from content.json; special-case image handling
   styles/
@@ -55,6 +57,7 @@ public/                # Static assets copied verbatim to dist/
   galaxies/            # galaxy1-26.webp (cropped from spritesheet)
   images/              # Content images (WebP)
   404.html             # GitHub Pages SPA deep-link redirect
+scripts/               # Build-time Vite plugin: writes dist/<route>.html with per-route head tags
 docs/plans/            # Historical design + implementation plans (read-only reference)
 ```
 
