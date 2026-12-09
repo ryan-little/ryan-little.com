@@ -24,6 +24,7 @@ Full-site audit, then the bug and stale-content tiers fixed. Verified against a 
 - **`/earth` 8K textures** now need a mouse or trackpad primary pointer as well as `maxTextureSize >= 8192`; recent phones pass the size check and three 8K textures can get a mobile tab killed
 - **Content:** Professional card reflects the November 2026 move to quality assurance (final reviewer, subcontractor milestone reviews, feedback to close to 100 technicians); head metadata says QA; Currently Studying lists one current course; the CTA says LinkedIn only, since the site has no email link
 - **Two portfolio cards added** at the top of GIS Projects (Ryan's call, 2026-12-09): the Seasonal Smoke Burden Dashboard (Tableau Public link and a rendered image of the dashboard) and the Eaton Fire terrain and structure loss study (no image yet). Copy drafted from the Master Resume entries
+- **Two portfolio cards removed** (Ryan's call, 2026-12-09): PicSplitter and the UCSB campus sign GPS collection, along with its two images
 - **Git history rewritten** (Ryan's call, 2026-12-09). Commit SHAs from before this date changed, so SHAs quoted in older notes no longer resolve
 - **Share card** redrawn as `og-default.jpg` (132KB, was a 680KB PNG) with the current tagline and domain
 - **Ports:** dev 8500, preview 8501, both `strictPort`, no auto-open. Port 3000 collided with another project in the vault's port registry

@@ -298,22 +298,6 @@
             ]
           },
           {
-            "title": "GPS Field Collection and Density Analysis, UCSB Campus Sign Inventory",
-            "description": "Collected GPS waypoints in the field to inventory campus regulatory signage, feeding a merged class dataset of 151 classified sign locations. Converted the waypoints and track logs to features in ArcGIS Pro, then ran kernel density estimation across the forbidden, warning, and informational categories and set it against a Euclidean density surface for comparison.",
-            "image": {
-              "webp": "assets/images_webp/campussigndensitykernel.webp",
-              "alt": "UCSB Campus Sign Density - Kernel Density Estimation",
-              "caption": "Kernel density of campus regulatory signage from GPS field collection"
-            },
-            "additionalImages": [
-              {
-                "webp": "assets/images_webp/campussigndensityeuclidian.webp",
-                "alt": "UCSB Campus Sign Density - Euclidean Density Surface",
-                "caption": "Euclidean density surface, for comparison against the kernel estimate"
-              }
-            ]
-          },
-          {
             "title": "Agricultural Land Classification",
             "description": "Supervised classification of multispectral imagery over farmland, mapping agricultural land use and crop distribution.",
             "image": {
@@ -358,11 +342,6 @@
                 "description": "Trail reports from Southern California and the Sierra: routes, conditions, GPS data, and what a peak is actually like to climb. In preparation, launching once a backlog of reports is ready."
               }
             ]
-          },
-          {
-            "title": "PicSplitter",
-            "description": "A Python command-line tool that splits large images into a configurable grid of tiles. Written for GIS workflows where imagery is too large to process in one piece in ArcGIS or QGIS.",
-            "github": "https://github.com/ryan-little/PicSplitter"
           }
         ]
       }
