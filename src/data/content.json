@@ -212,6 +212,20 @@
         "icon": "map",
         "items": [
           {
+            "title": "Seasonal Smoke Burden Dashboard",
+            "description": "A Tableau dashboard on which western U.S. counties have absorbed the most unhealthy air days from wildfire smoke, covering 2015 through 2025. It joins EPA AQS daily PM2.5 readings, NOAA HMS smoke plume polygons, and the CDC Social Vulnerability Index on county FIPS codes, so a county's smoke seasons can be read against how vulnerable its residents are, and the counties shown in gray are the ones with no PM2.5 monitor that season. Published on Tableau Public.",
+            "link": "https://public.tableau.com/app/profile/ryan.little5789/viz/SeasonalSmokeBurdenDashboard-Public/SmokeBurden",
+            "image": {
+              "webp": "assets/images_webp/smokeburdendashboard.webp",
+              "alt": "Seasonal Smoke Burden in the Western U.S. dashboard",
+              "caption": "Unhealthy PM2.5 days by county for the 2020 season, with social vulnerability"
+            }
+          },
+          {
+            "title": "Terrain and Structure Loss in the 2025 Eaton Fire",
+            "description": "A study of whether terrain helps explain which homes were destroyed in the 2025 Eaton Fire, working from 8,231 CAL FIRE damage inspection points for single family homes in Altadena. Slope, elevation, and aspect alignment with the wind were tested against a logistic regression that already controlled for structure density, separation, year built, and tree canopy, with Getis-Ord Gi* hot spot analysis on 200 m hexagonal bins, Moran's I on the residuals, and a geographically weighted logistic regression. The analysis ran in ArcGIS Pro through arcpy and the statistics were reproduced in Python with statsmodels and esda. The terrain variables were significant, with the odds of destruction rising 12.7% for every 10 m of elevation, and in the local model that effect was concentrated at the fire's lower edge."
+          },
+          {
             "title": "California Wildfire StoryMap",
             "description": "An interactive StoryMap on how California's wildfires have grown in size and number since 2000, where they concentrate, and how the state's official Fire Hazard Severity Zones compare against where fires have actually burned. Built around five maps (a county choropleth, a proportional symbol map, perimeters classed by size, a dissolved burn footprint, and the state hazard zones), working from statewide totals down to the record 2020 season.",
             "link": "https://storymaps.arcgis.com/stories/c628097e913a4fd4b97159e3c6d26c25",
@@ -422,7 +436,7 @@
   },
   "about": {
     "title": "About Me",
-    "subtitle": "Geospatial analyst in San Diego. GIS production and quality control by day, wildfire mapping and Python tools the rest of the time.",
+    "subtitle": "Geospatial analyst in San Diego. GIS production and quality assurance by day, wildfire mapping and Python tools the rest of the time.",
     "headshot": {
       "webp": "assets/images_webp/bigbendnp_headshot.webp",
       "alt": "Ryan Little at Big Bend National Park",
@@ -448,8 +462,8 @@
         "title": "Professional",
         "icon": "briefcase",
         "content": [
-          "Quality control geospatial analyst at CACI, supporting a federal geospatial data program, remote from San Diego.",
-          "I run feature-level QC and validation on transportation, hydrography, structures, land cover, and geonames data in ArcGIS Pro, checking it against contract accuracy and attribution standards before it ships. I also give structured technical feedback and training to 20+ technicians, and run a recurring Q&A and mentorship group on ArcGIS Pro workflows and spec interpretation."
+          "Quality assurance geospatial analyst at CACI, supporting a federal geospatial data program, remote from San Diego.",
+          "I'm the last check on the data before each delivery goes to the customer, and much of the work is quality assurance on subcontractor data, including reviews at the 25% and 50% completion milestones. Across my QC and QA years I've given feedback to close to 100 technicians, and I led a recurring Q&A and mentorship group on ArcGIS Pro workflows and spec interpretation."
         ],
         "image": {
           "webp": "assets/images_webp/wateringreenland.webp",
@@ -463,8 +477,8 @@
         "icon": "graduation-cap",
         "content": [
           "Working toward a Graduate Certificate in Spatial Data Science at Penn State, through the World Campus while working full time.",
-          "Coursework so far has covered GIS programming and automation with Python and arcpy, and cartography and visualization. Both produced the wildfire projects in my portfolio.",
-          "Current courses cover geovisual analytics, geographic information analysis, and geospatial system analysis and design.",
+          "Coursework so far has covered GIS programming and automation with Python and arcpy, cartography and visualization, geovisual analytics, and geographic information analysis. The first two produced the wildfire projects in my portfolio.",
+          "The current course covers geospatial system analysis and design.",
           "All fifteen credits carry into Penn State's M.S. in Spatial Data Science, which I plan to start once the certificate confers."
         ]
       },
@@ -475,7 +489,7 @@
         "content": [
           "Languages: Python, R, SQL, JavaScript, HTML & CSS",
           "GIS Tools: ArcGIS Pro, ArcMap, ArcGIS Online, ArcGIS StoryMaps, QGIS",
-          "Specializations: Remote Sensing, Spatial Analysis, Spatial Databases, Data Visualization, Quality Control"
+          "Specializations: Remote Sensing, Spatial Analysis, Spatial Databases, Data Visualization, QA/QC"
         ]
       },
       {
@@ -485,7 +499,7 @@
         "content": [
           "Hiker and traveler, 16 countries and counting, with a strong preference for national parks and places that take some effort to reach.",
           "Also into soccer, building computers, server tinkering, and web development.",
-          "Open to geospatial analyst opportunities. Reach out via LinkedIn or email."
+          "Open to geospatial analyst opportunities. Reach out via LinkedIn."
         ]
       }
     ]
