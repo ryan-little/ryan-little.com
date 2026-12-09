@@ -1,14 +1,4 @@
-// 'adventures' temporarily removed (2026-08-20) — no satellite points to it right now.
-// Restore alongside the satellite-orbit.js SATELLITE_CONFIG entry.
-const VALID_ROUTES = ['about', 'portfolio', 'trees'];
-
-const ROUTE_TITLES = {
-    about:      'About Me | Ryan Little',
-    portfolio:  'Portfolio | Ryan Little',
-    trees:      'Trees I\'ve Visited | Ryan Little',
-};
-
-const HOME_TITLE = document.title;
+import { VALID_ROUTES, ROUTE_TITLES, HOME_TITLE } from './routes.js';
 
 let currentRoute = null;
 let onNavigateCallback = null;
@@ -85,7 +75,7 @@ function checkDeepLink() {
         }
     }
 
-    const path = window.location.pathname.replace(/^\//, '').replace(/\/$/, '');
+    const path = window.location.pathname.replace(/^\//, '').replace(/\/$/, '').replace(/\.html$/, '');
     if (path && VALID_ROUTES.includes(path)) {
         currentRoute = path;
         document.title = ROUTE_TITLES[path];

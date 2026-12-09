@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { routePages } from './scripts/route-pages-plugin.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -8,6 +9,7 @@ export default defineConfig({
   root: '.',
   base: '/',
   publicDir: 'public',
+  plugins: [routePages()],
   build: {
     outDir: 'dist',
     assetsInlineLimit: 4096,
@@ -26,7 +28,11 @@ export default defineConfig({
     },
   },
   server: {
-    port: 3000,
-    open: true,
+    port: 8500,
+    strictPort: true,
+  },
+  preview: {
+    port: 8501,
+    strictPort: true,
   },
 });
