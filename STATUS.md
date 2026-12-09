@@ -102,7 +102,6 @@ Major feature pass on the **`/earth` ambient screensaver** (separate entry; home
 - **Eaton Fire card needs a map image**, such as the hot spot or local coefficient map exported from ArcGIS Pro
 - **Wildfire Structure Risk Tool needs a map image.** A risk-scored structure export from ArcGIS Pro would do it; the project files are on the Windows machine
 - **Writing card links.** Pyrogeography and Summit Register are named without links because neither has published. Add `link` fields once posts exist (`pyrogeography.substack.com` and `summitregister.substack.com`)
-- **Cloudflare cache rule** for `/textures/*`, `/images/*`, `/assets/*`, `/fonts/*`: GitHub Pages sends `max-age=600`, so ~4MB of textures revalidates every ten minutes. Dashboard change, not code
 - **CSP console error on the live site** comes from an inline script Cloudflare injects (`window.__CF$cv$params`), which `script-src` correctly blocks. Turn off the feature that injects it in the Cloudflare dashboard; not fixable in the repo
 - **Currently Studying card** names one course in progress; it needs a rewrite once the certificate finishes (2026-12-20)
 - **2026-12-09 audit items not taken:** the load-weight tier, and small cleanup bugs (minigame popstate, a double catch, a legend crash, cloud texture retry)
