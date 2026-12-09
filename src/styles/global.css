@@ -380,7 +380,10 @@ html.page-open #page-container {
     to   { transform: rotate(360deg); }
 }
 
-@media (max-width: 600px) {
+/* Phones, plus any portrait viewport narrow enough that the innermost
+   satellite orbit falls inside the Earth's silhouette (aspect below ~0.77),
+   e.g. a portrait tablet. Without the buttons that page has no way in. */
+@media (max-width: 600px), (max-aspect-ratio: 4/5) {
     #mobile-nav {
         display: flex;
         flex-direction: column;
@@ -442,8 +445,11 @@ html.page-open #page-container {
         text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
         text-align: center;
     }
+}
 
-    /* Hide satellite orbit labels on mobile (buttons replace them) */
+@media (max-width: 600px) {
+    /* Hide satellite orbit labels on phones (buttons replace them). Portrait
+       tablets keep labels on the satellites that are still visible. */
     .satellite-label {
         display: none !important;
     }

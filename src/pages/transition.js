@@ -2,6 +2,10 @@ import { animateSatelliteExit, fadeInSatellites, SATELLITE_EXIT_DURATION } from 
 
 const TRANSITION_DURATION = 400;
 
+// Incremented by every transition; delayed steps of a superseded transition (Back/Forward
+// pressed mid-animation) compare against it and do nothing.
+let transitionSeq = 0;
+
 // Measure where .page-satellite will appear by briefly showing the page invisibly
 function measureSatelliteTarget(pageContainer) {
     // Temporarily make the container visible but invisible to the user
@@ -36,6 +40,7 @@ function measureSatelliteTarget(pageContainer) {
 }
 
 export async function transitionToPage(satellite) {
+    const seq = ++transitionSeq;
     const pageContainer = document.getElementById('page-container');
     const uiOverlay = document.getElementById('ui-overlay');
 
@@ -63,6 +68,7 @@ export async function transitionToPage(satellite) {
         // so we start at 450ms for smooth crossfade overlap.
         const PAGE_SHOW_DELAY = 450;
         setTimeout(() => {
+            if (seq !== transitionSeq) return;
             pageContainer.scrollTop = 0;
             pageContainer.classList.remove('hidden');
             pageContainer.style.display = '';
@@ -77,6 +83,7 @@ export async function transitionToPage(satellite) {
     // Animate satellites: clicked one scales up + moves to target,
     // others do reverse stagger fade-out
     await animateSatelliteExit(satellite, targetRect);
+    if (seq !== transitionSeq) return;
 
     // For URL navigation (no satellite), show page immediately after exit
     if (!satellite) {
@@ -94,8 +101,12 @@ export async function transitionToPage(satellite) {
 }
 
 export async function transitionToGlobe() {
+    const seq = ++transitionSeq;
     const pageContainer = document.getElementById('page-container');
     const uiOverlay = document.getElementById('ui-overlay');
+
+    // The lightbox lives on document.body, outside the page container
+    document.querySelectorAll('.lightbox-overlay').forEach(o => o.remove());
 
     // Measure page-satellite position before hiding the page
     let sourceRect = null;
@@ -122,6 +133,7 @@ export async function transitionToGlobe() {
     uiOverlay.classList.remove('fading-out');
 
     await new Promise(r => setTimeout(r, TRANSITION_DURATION));
+    if (seq !== transitionSeq) return;
     pageContainer.classList.add('hidden');
     pageContainer.innerHTML = '';
 }

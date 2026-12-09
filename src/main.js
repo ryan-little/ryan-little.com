@@ -50,6 +50,7 @@ function hidePageNow() {
     pageContainer.classList.remove('visible');
     pageContainer.classList.add('hidden');
     pageContainer.innerHTML = '';
+    document.querySelectorAll('.lightbox-overlay').forEach(o => o.remove());
 }
 
 // Router boots immediately so content pages and deep links work

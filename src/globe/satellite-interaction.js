@@ -15,6 +15,9 @@ export function initSatelliteInteraction(onSatelliteClick) {
         if (satState.isPaused) return;
         if (satState.exitTransition) return; // Don't allow clicks during transition
 
+        // A tap on a DOM control is handled by that control; raycasting too would navigate twice
+        if (event.target?.closest?.('button, a, #page-container, .lightbox-overlay')) return;
+
         const x = event.clientX ?? event.changedTouches?.[0]?.clientX;
         const y = event.clientY ?? event.changedTouches?.[0]?.clientY;
         if (x === undefined) return;
@@ -25,10 +28,11 @@ export function initSatelliteInteraction(onSatelliteClick) {
         raycaster.setFromCamera(pointer, camera);
         const threshold = window.innerWidth < 768 ? 0.5 : 0.3;
         raycaster.params.Sprite = { threshold };
-        const intersects = raycaster.intersectObjects(satellites);
+        // Raycaster ignores object.visible, so skip hidden (e.g. mobile) satellites
+        const hit = raycaster.intersectObjects(satellites).find(h => h.object.visible);
 
-        if (intersects.length > 0) {
-            const satellite = intersects[0].object;
+        if (hit) {
+            const satellite = hit.object;
             onSatelliteClick(satellite.userData.id, satellite);
         }
     }
@@ -46,7 +50,7 @@ export function initSatelliteInteraction(onSatelliteClick) {
         pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
         raycaster.params.Sprite = { threshold: 0.3 };
-        const intersects = raycaster.intersectObjects(satellites);
+        const intersects = raycaster.intersectObjects(satellites).filter(h => h.object.visible);
 
         const isHoveringAnySatellite = intersects.length > 0;
         satState.isHoverPaused = isHoveringAnySatellite;
