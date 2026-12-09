@@ -162,9 +162,13 @@ async function init() {
 
     getCamera().position.set(0, 0, R);
 
-    // Use the 8192×4096 textures when the GPU can hold them; otherwise fall back
-    // to 4096×2048 so mobile GPUs (often capped at 4096) don't render a blank globe.
-    const hq = getRenderer().capabilities.maxTextureSize >= 8192;
+    // 8192×4096 textures (~180 MB of GPU memory each with mipmaps) only when the
+    // primary pointer is a mouse or trackpad. Phones and tablets accept 8192-px
+    // textures too, but three of them can get a mobile tab killed, so they get
+    // 4096×2048. iPadOS can pose as a Mac; a Mac platform with touch points is an iPad.
+    const iPadAsMac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
+    const hq = getRenderer().capabilities.maxTextureSize >= 8192 &&
+        !window.matchMedia('(pointer: coarse)').matches && !iPadAsMac;
     const cloudUrl = hq ? CLOUD_TEXTURE_URL_HQ : CLOUD_TEXTURE_URL;
     const dayUrl = hq ? '/textures/earth-day-8k.webp' : '/textures/earth-day.webp';
     const nightUrl = hq ? '/textures/earth-night-8k.webp' : '/textures/earth-night.webp';
