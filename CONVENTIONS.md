@@ -52,7 +52,7 @@
 
 ## Build
 
-- Dev: `npm run dev` → localhost:3000
+- Dev: `npm run dev` → localhost:8500; `npm run preview` → localhost:8501 (both `strictPort`)
 - Production: `npm run build` → `dist/`
 - JS bundle budget: 150KB gzipped (currently ~139KB)
 - Do not commit `dist/` — GitHub Pages deploys from the `dist/` output of the build action (or direct push; check current deploy method)

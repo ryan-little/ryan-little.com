@@ -1,13 +1,32 @@
 # Status
 
 **Phase:** Stable — maintenance only
-**Last updated:** 2026-10-16
+**Last updated:** 2026-12-09
 **Live:** https://ryan-little.com
 **Repo:** ryan-little/ryan-little.com
 
 ## Current State
 
-Fully deployed and stable. Three.js globe, SPA router, satellite transitions, shooting star minigame, and all 4 content pages live. Full audit done 2026-04-04 (48 issues fixed). Initial blocking JS ~11.4KB gzipped after the 2026-06-11 code-split; Three.js chunk (~131KB gzipped) loads async behind the spinner. Separate `/earth` ambient screensaver page (real-time-rotation globe, own Vite entry) — expanded 2026-06-17.
+Fully deployed and stable. Three.js globe, SPA router, satellite transitions, shooting star minigame, and all 4 content pages live. Full audit done 2026-04-04 (48 issues fixed). Initial blocking JS ~12KB gzipped (code-split 2026-06-11); Three.js chunk (~134KB gzipped) loads async behind the spinner. Separate `/earth` ambient screensaver page (real-time-rotation globe, own Vite entry) — expanded 2026-06-17.
+
+## Recent Work (2026-12-09)
+
+Full-site audit, then the bug and stale-content tiers fixed. Verified against a production build in the browser.
+
+- **Deep links return 200.** The build now writes `about.html`, `portfolio.html`, and `trees.html` with per-route title, description, canonical, and OG tags (`scripts/route-pages-plugin.js`; routes and titles shared through `src/pages/routes.js`). Before, `/about` reached the page through `404.html` with a 404 status and the homepage's metadata. `404.html` stays as the fallback
+- **Phones:** portfolio cards overflowed a 360px screen (grid minimum was a fixed 320px inside a 328px column); the minimum is now `min(320px, 100%)`
+- **Portrait tablets:** the About satellite's orbit sits behind the Earth below a ~0.77 aspect ratio, and the button nav only showed under 600px, so About had no way in at 768×1024. The buttons now also show at `max-aspect-ratio: 4/5`; orbit labels stay hidden only under 600px
+- **Satellites:** the raycaster ignores `visible`, so occluded or faded satellites were still clickable; hits are now filtered. Clicks on buttons, links, the page, or the lightbox no longer reach the scene
+- **Back/Forward mid-animation:** pressing Back during the fly-out left the globe with no satellites. Transitions carry a sequence number and a superseded one stops; `cancelSatelliteTransitions()` restores sprite state
+- **Lightbox** is removed on Back (it lives on `document.body`, outside the page container)
+- **Sun position** uses the Astronomical Almanac low-precision formulae in continuous UTC with the equation of time (`src/globe/astro.js`). The old version used the local day of year and no equation of time, up to ~4° of longitude off in November
+- **Moon position** comes from a low-precision lunar ephemeris. The old version rotated the sun direction by mean phase around the ecliptic pole, so declination and timing were wrong. Checked against four 2026 eclipses (sun-moon separation within ~1° of 0 or 180)
+- **`/earth` 8K textures** now need a mouse or trackpad primary pointer as well as `maxTextureSize >= 8192`; recent phones pass the size check and three 8K textures can get a mobile tab killed
+- **Content:** Professional card reflects the November 2026 move to quality assurance (final reviewer, subcontractor milestone reviews, feedback to close to 100 technicians); head metadata says QA; Currently Studying lists one current course; the CTA says LinkedIn only, since the site has no email link
+- **Two portfolio cards added** at the top of GIS Projects (Ryan's call, 2026-12-09): the Seasonal Smoke Burden Dashboard (Tableau Public link and a rendered image of the dashboard) and the Eaton Fire terrain and structure loss study (no image yet). Copy drafted from the Master Resume entries
+- **Git history rewritten** (Ryan's call, 2026-12-09). Commit SHAs from before this date changed, so SHAs quoted in older notes no longer resolve
+- **Share card** redrawn as `og-default.jpg` (132KB, was a 680KB PNG) with the current tagline and domain
+- **Ports:** dev 8500, preview 8501, both `strictPort`, no auto-open. Port 3000 collided with another project in the vault's port registry
 
 ## Recent Work (2026-10-16)
 
@@ -80,11 +99,15 @@ Major feature pass on the **`/earth` ambient screensaver** (separate entry; home
   - `japan` entry uses `osaka_headshot.webp` but Osaka isn't in its location list ("Tokyo, Kyoto, Hiroshima, Nara")
   - About page: `wateringreenland.webp` captioned as professional remote-sensing work — could read as CACI-specific
 - **Adventures page: hidden, kept.** Ryan is refreshing Travel History to feed it. When it comes back: national parks counter 14 → 16, add Zion (Mar 2026), Bay Area (Jun 2026), Italy (Aug–Sep 2026) panels, and re-add `adventures` to the router, sitemap, 404.html, and satellite config
-- **Wildfire Structure Risk Tool needs a map image.** Everything else in the GIS section has one. A risk-scored structure export from ArcGIS Pro would do it; the project files are on the Windows machine
+- **Eaton Fire card needs a map image**, such as the hot spot or local coefficient map exported from ArcGIS Pro
+- **Wildfire Structure Risk Tool needs a map image.** A risk-scored structure export from ArcGIS Pro would do it; the project files are on the Windows machine
 - **Writing card links.** Pyrogeography and Summit Register are named without links because neither has published. Add `link` fields once posts exist (`pyrogeography.substack.com` and `summitregister.substack.com`)
 - **Cloudflare cache rule** for `/textures/*`, `/images/*`, `/assets/*`, `/fonts/*`: GitHub Pages sends `max-age=600`, so ~4MB of textures revalidates every ten minutes. Dashboard change, not code
+- **CSP console error on the live site** comes from an inline script Cloudflare injects (`window.__CF$cv$params`), which `script-src` correctly blocks. Turn off the feature that injects it in the Cloudflare dashboard; not fixable in the repo
+- **Currently Studying card** names one course in progress; it needs a rewrite once the certificate finishes (2026-12-20)
+- **2026-12-09 audit items not taken:** the load-weight tier, and small cleanup bugs (minigame popstate, a double catch, a legend crash, cloud texture retry)
 
 ## Someday / Maybe
 
 - Cross-browser audit (Safari, Firefox, Chrome)
-- Single source of truth for page titles (`ROUTE_TITLES` in router.js duplicates content.json titles — fine at 4 static pages)
+- Single source of truth for page titles (`ROUTE_TITLES` in `routes.js` duplicates content.json titles — fine at 4 static pages)
