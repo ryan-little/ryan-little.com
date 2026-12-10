@@ -44,9 +44,8 @@ export async function transitionToPage(satellite) {
     const pageContainer = document.getElementById('page-container');
     const uiOverlay = document.getElementById('ui-overlay');
 
-    // Mark page-satellite to skip its CSS fade-in BEFORE measuring,
-    // so getBoundingClientRect returns the un-animated (final) layout rect.
-    // The satelliteFadeIn animation uses scale(0.8) which would skew measurements.
+    // Mark page-satellite to skip its CSS fade-in: the flying satellite lands
+    // on this image, so it has to be fully visible the moment the page shows.
     if (satellite) {
         const satImg = pageContainer.querySelector('.page-satellite');
         if (satImg) satImg.classList.add('transition-placed');
@@ -74,7 +73,7 @@ export async function transitionToPage(satellite) {
             pageContainer.style.display = '';
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
-                    pageContainer.classList.add('visible');
+                    if (seq === transitionSeq) pageContainer.classList.add('visible');
                 });
             });
         }, PAGE_SHOW_DELAY);
@@ -92,7 +91,7 @@ export async function transitionToPage(satellite) {
         pageContainer.style.display = '';
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-                pageContainer.classList.add('visible');
+                if (seq === transitionSeq) pageContainer.classList.add('visible');
             });
         });
     }

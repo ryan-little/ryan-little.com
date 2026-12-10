@@ -28,6 +28,16 @@
     --font-primary: 'Inter', system-ui, sans-serif;
     --transition-fast: 0.15s ease;
     --transition-medium: 0.4s ease;
+
+    /* Content pages (pages.css): one card skin and one type scale */
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --card-border: rgba(255, 255, 255, 0.06);
+    --card-pad: 1.25rem;
+    --gap-cards: 1.25rem;
+    --fs-caption: 0.8rem;
+    --fs-body: 0.9rem;
+    --fs-card-title: 1.05rem;
+    --fs-section-title: 1.3rem;
 }
 
 /* Skip to content link — visible on focus for keyboard users (RL-H11) */
@@ -440,10 +450,12 @@ html.page-open #page-container {
         animation: mobileNavSpin 12s linear infinite;
     }
 
+    /* Fixed width so the three icons line up in one column and the labels share a left edge */
     .mobile-nav-label {
         color: #ffffff;
         text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-        text-align: center;
+        width: 4.6em;
+        text-align: left;
     }
 }
 
