@@ -25,6 +25,7 @@ Page organization redone from screenshots at desktop, tablet, and phone widths, 
 - **Content page animations are opacity only**; the scale and slide on the header, portrait, and cards and the bouncing back arrow are gone
 - **Phone nav buttons:** fixed label width so the three icons line up
 - **Review pass (2026-12-10):** a click on a new page works as soon as it is rendered (only the second click of a double-click is dropped), and a page fading to the globe ignores clicks; the back button on a project page sits on the text column's left edge; card titles are balanced; About photo pairs stay level when one caption wraps; the farmland image has its white export border trimmed (`classifyingfarmland-trim.webp`); `esc()` also escapes double quotes
+- **About text (2026-12-10):** Currently Studying says Penn State only, with the certificate earned and the M.S. in progress; Outside of Work is one interests line plus the opportunities line; the GPA is off the Background card
 - **Verified:** a headless-browser navigation test (32 checks: history, deep links, scroll restore, lightbox, rapid clicks) and a production build with ten project pages and a 14-URL sitemap
 
 ## Recent Work (2026-12-09)
@@ -122,11 +123,10 @@ Major feature pass on the **`/earth` ambient screensaver** (separate entry; home
 - **Wildfire Structure Risk Tool needs a map image.** A risk-scored structure export from ArcGIS Pro would do it; the project files are on the Windows machine
 - **Writing card links.** Pyrogeography and Summit Register are named without links because neither has published. Add `link` fields once posts exist (`pyrogeography.substack.com` and `summitregister.substack.com`)
 - **CSP console error on the live site** comes from an inline script Cloudflare injects (`window.__CF$cv$params`), which `script-src` correctly blocks. Turn off the feature that injects it in the Cloudflare dashboard; not fixable in the repo
-- **Currently Studying card** names one course in progress; it needs a rewrite once the certificate finishes (2026-12-20)
 - **Rewrite the ten portfolio `summary` lines** in `content.json` (drafted by Claude 2026-12-09)
 - **Layout review items not taken (2026-12-09):** one image export carries a baked white margin (`santabarbarafireperimeters.webp`); on the home page a satellite label can touch its sprite at the top and bottom of the orbit (`satellite-orbit.js` uses a fixed label offset); on portrait tablets the orbit labels show alongside the nav buttons
 - **Routing review items not taken (2026-12-10):** after a reload on a page reached by clicking, the in-page Back button rewrites the history entry in place, so the browser's Back then shows the same page once more; `public/404.html` lists the routes by hand and the build does not check it against `routes.js`; project pages share the home `og:image`; the sitemap stamps every URL with the build date
-- **About row two is uneven** (Currently Studying is about twice the length of Outside of Work); the Currently Studying rewrite below will change it
+- **About row two is uneven** on desktop: Outside of Work is two lines beside Currently Studying, which leaves about 140px of empty card
 - **2026-12-09 audit items not taken:** the load-weight tier, and small cleanup bugs (minigame popstate, a double catch, a legend crash, cloud texture retry)
 
 ## Someday / Maybe
