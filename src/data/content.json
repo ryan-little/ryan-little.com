@@ -13,6 +13,8 @@
         "description": "First look at Europe: the Eiffel Tower and the Louvre in Paris, the Gothic cathedral at Cologne, Berlin, and the Colosseum in Rome.",
         "image": {
           "webp": "assets/images_webp/colosseum_rome.webp",
+          "width": 1200,
+          "height": 900,
           "alt": "The Colosseum, Rome"
         }
       },
@@ -24,6 +26,8 @@
         "description": "Parasailing off Lahaina and watching the sunrise from the summit of Haleakalā, a dormant volcano just over 10,000 feet.",
         "image": {
           "webp": "assets/images_webp/maui_coastline.webp",
+          "width": 900,
+          "height": 1200,
           "alt": "Maui coastline, Hawaii"
         }
       },
@@ -35,6 +39,8 @@
         "description": "Dublin's pubs and cobblestone lanes, Amsterdam's canals, Berlin's East Side Gallery, Prague's old town, Munich's Marienplatz, and the basalt columns of Giant's Causeway in Northern Ireland.",
         "image": {
           "webp": "assets/images_webp/giantscauseway_fullshot.webp",
+          "width": 1600,
+          "height": 900,
           "alt": "Giant's Causeway, Northern Ireland"
         }
       },
@@ -46,6 +52,8 @@
         "description": "Standing under General Sherman, the largest tree on Earth by volume, walking Grant Grove, and hiking into the High Sierra backcountry.",
         "image": {
           "webp": "assets/images_webp/generalshermanpic.webp",
+          "width": 1500,
+          "height": 2000,
           "alt": "General Sherman Tree, Sequoia National Park"
         }
       },
@@ -57,6 +65,8 @@
         "description": "Old-growth groves, coastal trails above the Pacific, and camping along the river corridors in the tallest forest on Earth, then up the coast into Oregon and back down through San Francisco.",
         "image": {
           "webp": "assets/images_webp/hyperionpic.webp",
+          "width": 1500,
+          "height": 2000,
           "alt": "Hyperion Tree, Redwood National Park"
         }
       },
@@ -68,6 +78,8 @@
         "description": "The National Mall in fall color, the Capitol steps with friends, and as much of the Smithsonian as one trip allows.",
         "image": {
           "webp": "assets/images_webp/washington_dc_capitol.webp",
+          "width": 1200,
+          "height": 900,
           "alt": "Group photo at the U.S. Capitol"
         }
       },
@@ -79,6 +91,8 @@
         "description": "Corona Arch outside Moab, scrambling through the sandstone fins in Arches, and the rim of the Grand Canyon.",
         "image": {
           "webp": "assets/images_webp/utah_corona_arch.webp",
+          "width": 1200,
+          "height": 900,
           "alt": "Corona Arch, Moab, Utah"
         }
       },
@@ -90,6 +104,8 @@
         "description": "Old Faithful erupting, the Lower Falls in Yellowstone's Grand Canyon, and camping under the Tetons.",
         "image": {
           "webp": "assets/images_webp/yellowstone_lower_falls.webp",
+          "width": 1200,
+          "height": 900,
           "alt": "Lower Falls, Yellowstone National Park"
         }
       },
@@ -101,6 +117,8 @@
         "description": "Snow-capped peaks reflected in Lake Tahoe, and a return trip for a drone light show over the water.",
         "image": {
           "webp": "assets/images_webp/lake_tahoe_panoramic.webp",
+          "width": 1200,
+          "height": 900,
           "alt": "Lake Tahoe panoramic view"
         }
       },
@@ -112,6 +130,8 @@
         "description": "Cloud Gate mirroring the skyline in Millennium Park, and deep-dish pizza.",
         "image": {
           "webp": "assets/images_webp/chicago_cloud_gate.webp",
+          "width": 1200,
+          "height": 900,
           "alt": "Cloud Gate, Millennium Park, Chicago"
         }
       },
@@ -123,6 +143,8 @@
         "description": "Summiting Half Dome in Yosemite, back through Sequoia and Kings Canyon, and into the White Mountains to walk among bristlecone pines that are some of the oldest living things on Earth.",
         "image": {
           "webp": "assets/images_webp/methuselahpic.webp",
+          "width": 2000,
+          "height": 1500,
           "alt": "Ancient Bristlecone Pine, White Mountains"
         }
       },
@@ -134,6 +156,8 @@
         "description": "The Manhattan skyline from the waterfront and Central Park in fall color.",
         "image": {
           "webp": "assets/images_webp/nyc_skyline.webp",
+          "width": 1200,
+          "height": 900,
           "alt": "Manhattan skyline from the waterfront"
         }
       },
@@ -145,6 +169,8 @@
         "description": "Climbing above treeline in Rocky Mountain, an afternoon storm rolling in over peaks above 12,000 feet.",
         "image": {
           "webp": "assets/images_webp/rocky_mountain_summit.webp",
+          "width": 1200,
+          "height": 900,
           "alt": "Summit above treeline, Rocky Mountain National Park"
         }
       },
@@ -156,6 +182,8 @@
         "description": "The Alhambra at dusk, the Plaza de España in Seville, the palaces of Sintra, Lisbon's trams and tiled facades, and the port houses along the river in Porto.",
         "image": {
           "webp": "assets/images_webp/seville_plaza_de_espana.webp",
+          "width": 1200,
+          "height": 900,
           "alt": "Plaza de España, Seville"
         }
       },
@@ -167,6 +195,8 @@
         "description": "Saguaro's cactus forests at golden hour, the gypsum dunes at White Sands, the chambers under Carlsbad Caverns, the limestone ridge of the Guadalupe Mountains, and Big Bend's desert canyons and dark skies.",
         "image": {
           "webp": "assets/images_webp/bigbendnp_fullshot.webp",
+          "width": 1600,
+          "height": 1200,
           "alt": "Big Bend National Park, Southwest Parks Mega-Trip"
         }
       },
@@ -178,6 +208,8 @@
         "description": "Tokyo's neon neighborhoods, Kyoto's shrines on forested hillsides, the Hiroshima Peace Memorial, and the deer that roam free in Nara.",
         "image": {
           "webp": "assets/images_webp/osaka_headshot.webp",
+          "width": 900,
+          "height": 1600,
           "alt": "Japan: Deep Dive"
         }
       },
@@ -189,6 +221,8 @@
         "description": "The tunnels bored through the Great Pyramid of Cholula and the church the Spanish built on top of it, then a horseback ride through the valleys around Texmelucan.",
         "image": {
           "webp": "assets/images_webp/mexico_horseback.webp",
+          "width": 900,
+          "height": 1200,
           "alt": "Horseback riding in Texmelucan, Mexico"
         }
       },
@@ -213,43 +247,61 @@
         "items": [
           {
             "title": "Seasonal Smoke Burden Dashboard",
+            "slug": "smoke-burden",
+            "summary": "A Tableau dashboard on which western U.S. counties have absorbed the most unhealthy air days from wildfire smoke since 2015.",
             "description": "A Tableau dashboard on which western U.S. counties have absorbed the most unhealthy air days from wildfire smoke, covering 2015 through 2025. It joins EPA AQS daily PM2.5 readings, NOAA HMS smoke plume polygons, and the CDC Social Vulnerability Index on county FIPS codes, so a county's smoke seasons can be read against how vulnerable its residents are, and the counties shown in gray are the ones with no PM2.5 monitor that season. Published on Tableau Public.",
             "link": "https://public.tableau.com/app/profile/ryan.little5789/viz/SeasonalSmokeBurdenDashboard-Public/SmokeBurden",
             "image": {
               "webp": "assets/images_webp/smokeburdendashboard.webp",
+              "width": 1365,
+              "height": 766,
               "alt": "Seasonal Smoke Burden in the Western U.S. dashboard",
               "caption": "Unhealthy PM2.5 days by county for the 2020 season, with social vulnerability"
             }
           },
           {
             "title": "Terrain and Structure Loss in the 2025 Eaton Fire",
+            "slug": "eaton-fire",
+            "summary": "A spatial statistics study of whether terrain helps explain which Altadena homes were destroyed in the 2025 Eaton Fire.",
             "description": "A study of whether terrain helps explain which homes were destroyed in the 2025 Eaton Fire, working from 8,231 CAL FIRE damage inspection points for single family homes in Altadena. Slope, elevation, and aspect alignment with the wind were tested against a logistic regression that already controlled for structure density, separation, year built, and tree canopy, with Getis-Ord Gi* hot spot analysis on 200 m hexagonal bins, Moran's I on the residuals, and a geographically weighted logistic regression. The analysis ran in ArcGIS Pro through arcpy and the statistics were reproduced in Python with statsmodels and esda. The terrain variables were significant, with the odds of destruction rising 12.7% for every 10 m of elevation, and in the local model that effect was concentrated at the fire's lower edge."
           },
           {
             "title": "California Wildfire StoryMap",
+            "slug": "california-wildfire-storymap",
+            "summary": "An ArcGIS StoryMap on how California's wildfires have grown in size and number since 2000.",
             "description": "An interactive StoryMap on how California's wildfires have grown in size and number since 2000, where they concentrate, and how the state's official Fire Hazard Severity Zones compare against where fires have actually burned. Built around five maps (a county choropleth, a proportional symbol map, perimeters classed by size, a dissolved burn footprint, and the state hazard zones), working from statewide totals down to the record 2020 season.",
             "link": "https://storymaps.arcgis.com/stories/c628097e913a4fd4b97159e3c6d26c25",
             "image": {
               "webp": "assets/images_webp/californiawildfirestorymap.webp",
+              "width": 1600,
+              "height": 890,
               "alt": "California Wildfires Since 2000 StoryMap",
               "caption": "California Wildfires Since 2000, an ArcGIS StoryMap"
             }
           },
           {
             "title": "Wildfire Structure Risk Tool",
+            "slug": "wildfire-risk-tool",
+            "summary": "An ArcGIS Pro Python toolbox that scores individual structures as low, medium, or high wildfire risk from terrain and fuels.",
             "description": "An ArcGIS Pro Python toolbox that scores individual structures as low, medium, or high wildfire risk from terrain and fuels. Slope is derived from a DEM, LANDFIRE fuel types are reclassified to hazard scores through a custom lookup, and each structure is rated on the worst fuel found inside California's 100-foot defensible space radius. Written in Python with arcpy and debugged against a study area in Idyllwild, a mountain town in the San Jacintos."
           },
           {
             "title": "Temporal NDVI Study of Man-Made Forests",
+            "slug": "great-green-wall-ndvi",
+            "summary": "A research poster tracking 22 years of Landsat NDVI across China's Great Green Wall afforestation program.",
             "description": "Term research poster on China's Great Green Wall afforestation program, tracking land use change, the health of the new forest, and shifting weather patterns across the Gobi Desert from 2000 to 2022. Custom R code processed 22 years of Landsat imagery into per-zone NDVI to quantify forest growth and health directly.",
             "image": {
               "webp": "assets/images_webp/gisresearchprojectposter.webp",
+              "width": 2000,
+              "height": 1500,
               "alt": "Temporal NDVI Study Research Project Poster",
               "caption": "Temporal NDVI Study - China's Great Green Wall Program"
             },
             "additionalImages": [
               {
                 "webp": "assets/images_webp/temporalndvistudyofmanmadeforests.webp",
+                "width": 2000,
+                "height": 1406,
                 "alt": "Temporal NDVI Study of Man-Made Forests Analysis",
                 "caption": "Detailed analysis of forest growth patterns and NDVI changes over time"
               }
@@ -257,25 +309,36 @@
           },
           {
             "title": "Santa Barbara Wildfire Analysis",
+            "slug": "santa-barbara-wildfire",
+            "thumbFocus": "top",
+            "summary": "Two Landsat studies of the Santa Barbara area, a land cover classification and the regrowth of the Gap and Jesusita burn scars.",
             "description": "Two Landsat studies of the Santa Barbara area. The first is a five-class supervised land cover classification (water, burn scar, urban, vegetation, rock and sparse vegetation) built in QGIS with the Semi-Automatic Classification Plugin, running from Lake Cachuma down to Carpinteria, with an accuracy assessment at 86.5% overall and a kappa of 0.83. The second tracks the 2008 Gap and 2009 Jesusita burn scars in R, pulling mean NDVI out of each perimeter from 2007 through 2011 and comparing it against an unburned control site to measure how fast each one came back.",
             "image": {
               "webp": "assets/images_webp/santabarbarawildfireanalysis.webp",
+              "width": 733,
+              "height": 731,
               "alt": "Land Classification of Santa Barbara",
               "caption": "Five-class supervised land cover classification, Lake Cachuma to Carpinteria"
             },
             "additionalImages": [
               {
                 "webp": "assets/images_webp/santabarbarafireperimeters.webp",
+                "width": 637,
+                "height": 368,
                 "alt": "Gap and Jesusita Fire Perimeters, Santa Barbara",
                 "caption": "Gap Fire (red) and Jesusita Fire (blue) perimeters on a false color composite"
               },
               {
                 "webp": "assets/images_webp/gapfirendvi.webp",
+                "width": 613,
+                "height": 368,
                 "alt": "Gap Fire Mean NDVI vs Year",
                 "caption": "Gap Fire: mean NDVI drop and regrowth, 2007-2011"
               },
               {
                 "webp": "assets/images_webp/jesusitafirendvi.webp",
+                "width": 613,
+                "height": 368,
                 "alt": "Jesusita Fire Mean NDVI vs Year",
                 "caption": "Jesusita Fire: mean NDVI drop and regrowth, 2007-2011"
               }
@@ -283,15 +346,22 @@
           },
           {
             "title": "California Condor and Great Gray Owl Habitat Lost to Wildfire",
+            "slug": "condor-owl-habitat",
+            "thumbFocus": "top",
+            "summary": "A decade-by-decade look at how much California Condor and Great Gray Owl habitat has burned since 1898.",
             "description": "A decade-by-decade look at how much California Condor and Great Gray Owl habitat has burned. Classed the CAL FIRE historic perimeter record by decade back to 1898, then clipped it to each species' range as mapped by the California Department of Fish and Wildlife. Fire extent inside the owl's range grows decade over decade, and the last 40 years are by far the heaviest.",
             "image": {
               "webp": "assets/images_webp/greatgrayowlwildfiremap.webp",
+              "width": 1545,
+              "height": 2000,
               "alt": "Wildfires in California's Great Gray Owl Range Since 1900",
               "caption": "Great Gray Owl range vs. CAL FIRE perimeters by decade"
             },
             "additionalImages": [
               {
                 "webp": "assets/images_webp/californiacondorwildfiremap.webp",
+                "width": 2000,
+                "height": 1545,
                 "alt": "Wildfires in the California Condor Range Since 1898",
                 "caption": "California Condor range vs. CAL FIRE perimeters by decade"
               }
@@ -299,9 +369,13 @@
           },
           {
             "title": "Agricultural Land Classification",
+            "slug": "agricultural-land-classification",
+            "summary": "Supervised classification of multispectral imagery over farmland, mapping agricultural land use and crop distribution.",
             "description": "Supervised classification of multispectral imagery over farmland, mapping agricultural land use and crop distribution.",
             "image": {
-              "webp": "assets/images_webp/classifyingfarmland.webp",
+              "webp": "assets/images_webp/classifyingfarmland-trim.webp",
+              "width": 1050,
+              "height": 224,
               "alt": "Agricultural Land Classification Analysis",
               "caption": "Farmland classification and agricultural land use mapping"
             }
@@ -315,17 +389,23 @@
         "items": [
           {
             "title": "Primal Chase",
+            "slug": "primal-chase",
+            "summary": "A real-time arcade survival game in vanilla JavaScript, played as a big cat tracked by persistence hunters who never stop.",
             "description": "A real-time top-down arcade survival game in vanilla JavaScript, no framework and no libraries. Play as a big cat tracked across seven biomes by persistence hunters who never stop, balancing heat, stamina, thirst, and hunger through day and night and choosing an upgrade each dawn.",
             "link": "https://primalchase.com",
             "github": "https://github.com/ryan-little/primal-chase",
             "image": {
               "webp": "assets/images_webp/jaguar.webp",
+              "width": 550,
+              "height": 520,
               "alt": "Primal Chase Logo",
               "caption": "Primal Chase"
             }
           },
           {
             "title": "ryan-little.com",
+            "slug": "ryan-little-com",
+            "summary": "This site, a 3D Earth lit from the real sun position, with the satellites in orbit as the navigation.",
             "description": "This site. A 3D Earth lit from the real sun position for the current UTC time, live cloud imagery on a three-hour refresh, and a 9,000-star field. The satellites in orbit are the navigation, and there's a hidden shooting star minigame. Three.js and vanilla JS, no framework.",
             "github": "https://github.com/ryan-little/ryan-little.com"
           },
@@ -357,6 +437,8 @@
         "description": "The largest tree on Earth by volume, found in California's Sequoia National Park",
         "image": {
           "webp": "assets/images_webp/generalshermanpic.webp",
+          "width": 1500,
+          "height": 2000,
           "alt": "General Sherman Tree - Largest Tree on Earth",
           "caption": "General Sherman Tree - Sequoia National Park"
         },
@@ -377,6 +459,8 @@
         "description": "The tallest tree in the world, located in Redwood National Park, California",
         "image": {
           "webp": "assets/images_webp/hyperionpic.webp",
+          "width": 1500,
+          "height": 2000,
           "alt": "Hyperion Tree - Tallest Tree on Earth",
           "caption": "Hyperion Tree - Tallest Tree on Earth"
         },
@@ -397,6 +481,8 @@
         "description": "One of the oldest known living trees on Earth, located in the White Mountains of California",
         "image": {
           "webp": "assets/images_webp/methuselahpic.webp",
+          "width": 2000,
+          "height": 1500,
           "alt": "Methuselah Tree - One of the Oldest Trees on Earth",
           "caption": "Methuselah Tree - Ancient Bristlecone Pine"
         },
@@ -418,6 +504,8 @@
     "subtitle": "Geospatial analyst in San Diego. GIS production and quality assurance by day, wildfire mapping and Python tools the rest of the time.",
     "headshot": {
       "webp": "assets/images_webp/bigbendnp_headshot.webp",
+      "width": 1600,
+      "height": 1200,
       "alt": "Ryan Little at Big Bend National Park",
       "caption": "Big Bend National Park"
     },
@@ -432,6 +520,8 @@
         ],
         "image": {
           "webp": "assets/images_webp/geography_graduation.webp",
+          "width": 1600,
+          "height": 1200,
           "alt": "Ryan Little at Geography Graduation",
           "caption": "Geography graduation, UC Santa Barbara"
         }
@@ -445,7 +535,9 @@
           "I'm the last check on the data before each delivery goes to the customer, and much of the work is quality assurance on subcontractor data, including reviews at the 25% and 50% completion milestones. Across my QC and QA years I've given feedback to close to 100 technicians, and I led a recurring Q&A and mentorship group on ArcGIS Pro workflows and spec interpretation."
         ],
         "image": {
-          "webp": "assets/images_webp/wateringreenland.webp",
+          "webp": "assets/images_webp/wateringreenland-crop.webp",
+          "width": 866,
+          "height": 650,
           "alt": "Greenland Water Analysis",
           "caption": "Remote sensing analysis, water feature mapping in Greenland"
         }
@@ -462,16 +554,6 @@
         ]
       },
       {
-        "id": "skills",
-        "title": "Skills",
-        "icon": "tools",
-        "content": [
-          "Languages: Python, R, SQL, JavaScript, HTML & CSS",
-          "GIS Tools: ArcGIS Pro, ArcMap, ArcGIS Online, ArcGIS StoryMaps, QGIS",
-          "Specializations: Remote Sensing, Spatial Analysis, Spatial Databases, Data Visualization, QA/QC"
-        ]
-      },
-      {
         "id": "outside",
         "title": "Outside of Work",
         "icon": "mountain",
@@ -479,6 +561,17 @@
           "Hiker and traveler, 16 countries and counting, with a strong preference for national parks and places that take some effort to reach.",
           "Also into soccer, building computers, server tinkering, and web development.",
           "Open to geospatial analyst opportunities. Reach out via LinkedIn."
+        ]
+      },
+      {
+        "id": "skills",
+        "title": "Skills",
+        "icon": "tools",
+        "layout": "columns",
+        "content": [
+          "Languages: Python, R, SQL, JavaScript, HTML & CSS",
+          "GIS Tools: ArcGIS Pro, ArcMap, ArcGIS Online, ArcGIS StoryMaps, QGIS",
+          "Specializations: Remote Sensing, Spatial Analysis, Spatial Databases, Data Visualization, QA/QC"
         ]
       }
     ]

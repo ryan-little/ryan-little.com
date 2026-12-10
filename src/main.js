@@ -1,5 +1,6 @@
 import './styles/global.css';
-import { initRouter, navigateTo } from './pages/router.js';
+import { initRouter, navigateTo, getCurrentRoute } from './pages/router.js';
+import { parentRoute } from './pages/routes.js';
 import { renderPage } from './pages/page-renderer.js';
 
 // Set once the dynamically imported Three.js scene has fully booted.
@@ -9,6 +10,28 @@ let sceneApi = null;
 // Store last clicked satellite for zoom transitions
 let lastClickedSatellite = null;
 let lastClickedSatelliteId = null;
+
+// Page-to-page navigation (portfolio <-> a project page) fades through a content
+// swap instead of running a satellite transition.
+// The swap waits out most of the 0.4s opacity transition on #page-container
+// (opacity is near 0.1 by then).
+const PAGE_SWAP_DELAY = 250;
+// The longest gap the OS still counts as a double-click.
+const PAGE_SWAP_CLICK_LOCK = 500;
+// Incremented by every swap and by a return to the globe; a superseded swap does nothing.
+let swapSeq = 0;
+// True from the start of a swap until the new page is rendered.
+let swapPending = false;
+// Until this time (performance.now clock) the second click of a double-click is dropped.
+let swapLockUntil = 0;
+// The route whose content is in the page container. During a swap's fade-out
+// this is still the outgoing page, whatever the router says.
+let shownRoute = null;
+let portfolioScrollY = 0;
+
+// The app positions the scroll itself on every navigation. The browser's own
+// restoration would move the outgoing page mid-fade on Back/Forward.
+history.scrollRestoration = 'manual';
 
 function showFatalError(message) {
     document.body.innerHTML = `
@@ -39,7 +62,8 @@ function showPageNow() {
     pageContainer.style.display = '';
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-            pageContainer.classList.add('visible');
+            // Skip if a Back to the globe arrived in the meantime
+            if (getCurrentRoute()) pageContainer.classList.add('visible');
         });
     });
 }
@@ -53,11 +77,63 @@ function hidePageNow() {
     document.querySelectorAll('.lightbox-overlay').forEach(o => o.remove());
 }
 
+function swapPage(route, from) {
+    const seq = ++swapSeq;
+    const pageContainer = document.getElementById('page-container');
+    swapPending = true;
+    swapLockUntil = performance.now() + PAGE_SWAP_CLICK_LOCK;
+
+    // The portfolio keeps its scroll position across a visit to a project page;
+    // every other page starts at the top.
+    if (shownRoute === 'portfolio' && parentRoute(route) === 'portfolio') {
+        portfolioScrollY = window.scrollY;
+    }
+    const scrollY = route === 'portfolio' && parentRoute(from) === 'portfolio' ? portfolioScrollY : 0;
+
+    // The lightbox lives on document.body, outside the page container
+    document.querySelectorAll('.lightbox-overlay').forEach(o => o.remove());
+    pageContainer.classList.remove('visible');
+    setTimeout(() => {
+        if (seq !== swapSeq) return;
+        swapPending = false;
+        renderPage(route);
+        shownRoute = route;
+        window.scrollTo(0, scrollY);
+        pageContainer.classList.add('visible');
+    }, PAGE_SWAP_DELAY);
+}
+
+// One delegated listener for the internal links pages render (a[data-route]).
+// It runs in the capture phase so it can also drop clicks on a page that is on
+// its way out (fading to the globe, or fading through a swap), and the second
+// click of a double-click on "Back to Portfolio", which would otherwise land on
+// the "Back to Earth" button that replaces it. A single click on the new page
+// works as soon as the page is rendered.
+document.getElementById('page-container').addEventListener('click', (event) => {
+    const doubleClick = event.detail > 1 && performance.now() < swapLockUntil;
+    if (!getCurrentRoute() || swapPending || doubleClick) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+    }
+    // Modified clicks fall through so the browser opens the real URL in a new tab
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[data-route]');
+    if (!link) return;
+    event.preventDefault();
+    navigateTo(link.dataset.route);
+}, true);
+
 // Router boots immediately so content pages and deep links work
 // even while the 3D scene is still loading.
 initRouter({
-    onNavigate: async (route) => {
+    onNavigate: async (route, { from }) => {
+        if (from) {
+            swapPage(route, from);
+            return;
+        }
         renderPage(route, lastClickedSatelliteId);
+        shownRoute = route;
         if (sceneApi) {
             await sceneApi.transitionToPage(lastClickedSatellite);
         } else {
@@ -68,6 +144,8 @@ initRouter({
         lastClickedSatelliteId = null;
     },
     onBack: async () => {
+        swapSeq++; // a swap still fading out must not render over the globe
+        swapPending = false;
         if (sceneApi) {
             await sceneApi.transitionToGlobe();
         } else {

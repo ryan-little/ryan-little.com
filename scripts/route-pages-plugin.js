@@ -1,10 +1,11 @@
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { resolve } from 'path';
-import { VALID_ROUTES, ROUTE_TITLES, HOME_TITLE } from '../src/pages/routes.js';
-import { renderRoutePage } from './route-pages.js';
+import { VALID_ROUTES, HOME_TITLE, listProjects, routeTitle, routeDescription } from '../src/pages/routes.js';
+import { renderRoutePage, checkProjects, pacificDate, renderSitemap } from './route-pages.js';
 
 // GitHub Pages serves /<route> from <route>.html with a 200, so each route gets
-// its own copy of the final index.html with per-route head tags.
+// its own copy of the final index.html with per-route head tags. Project pages
+// land in portfolio/<slug>.html, and sitemap.xml is written from the same list.
 export function routePages() {
     let config;
     return {
@@ -18,12 +19,21 @@ export function routePages() {
                 throw new Error('route-pages: index.html <title> does not match HOME_TITLE in routes.js');
             }
             const content = JSON.parse(readFileSync(resolve(config.root, 'src/data/content.json'), 'utf8'));
-            for (const route of VALID_ROUTES) {
-                const description = content[route]?.subtitle;
-                if (!description) throw new Error(`route-pages: no subtitle for "${route}" in content.json`);
-                const page = renderRoutePage(html, { route, title: ROUTE_TITLES[route], description });
+            const projects = listProjects(content);
+            checkProjects(projects);
+            const routes = [...VALID_ROUTES, ...projects.map(p => `portfolio/${p.slug}`)];
+
+            mkdirSync(resolve(outDir, 'portfolio'), { recursive: true });
+            for (const route of routes) {
+                const description = routeDescription(route, content);
+                if (!description) throw new Error(`route-pages: no description for "${route}" in content.json`);
+                const page = renderRoutePage(html, { route, title: routeTitle(route, content), description });
                 writeFileSync(resolve(outDir, `${route}.html`), page);
+                // /portfolio/ resolves whether GitHub Pages picks the file or the directory
+                if (route === 'portfolio') writeFileSync(resolve(outDir, 'portfolio/index.html'), page);
             }
+            // Replaces the static copy from public/
+            writeFileSync(resolve(outDir, 'sitemap.xml'), renderSitemap(routes, pacificDate(new Date())));
         },
     };
 }

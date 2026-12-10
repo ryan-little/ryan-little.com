@@ -4,9 +4,10 @@
     <meta charset="utf-8">
     <title>Ryan Little</title>
     <script>
-        // GitHub Pages SPA redirect: store the path and redirect to index
-        var path = window.location.pathname.replace(/^\//, '').replace(/\/$/, '');
-        if (path && ['about', 'portfolio', 'trees'].includes(path)) {
+        // GitHub Pages SPA redirect: store the path and redirect to index.
+        // Anything shaped like a project page is passed along; the app checks the slug.
+        var path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+        if (/^(about|portfolio|trees|portfolio\/[a-z0-9]+(-[a-z0-9]+)*)$/.test(path)) {
             sessionStorage.setItem('spa-redirect', path);
         }
         window.location.replace('/');
