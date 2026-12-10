@@ -7,7 +7,25 @@
 
 ## Current State
 
-Fully deployed and stable. Three.js globe, SPA router, satellite transitions, shooting star minigame, and all 4 content pages live. Full audit done 2026-04-04 (48 issues fixed). Initial blocking JS ~12KB gzipped (code-split 2026-06-11); Three.js chunk (~134KB gzipped) loads async behind the spinner. Separate `/earth` ambient screensaver page (real-time-rotation globe, own Vite entry) — expanded 2026-06-17.
+Fully deployed and stable. Three.js globe, SPA router, satellite transitions, shooting star minigame, three content pages (About, Portfolio, Trees), and a page per portfolio project. Full audit done 2026-04-04 (48 issues fixed). Initial blocking JS ~12KB gzipped (code-split 2026-06-11); Three.js chunk (~134KB gzipped) loads async behind the spinner. Separate `/earth` ambient screensaver page (real-time-rotation globe, own Vite entry) — expanded 2026-06-17.
+
+## Recent Work (2026-12-09, layout pass and project pages)
+
+Page organization redone from screenshots at desktop, tablet, and phone widths, and every portfolio project now has its own URL. Ryan's four calls are in the vault's Decisions note.
+
+- **A page per project.** `/portfolio/<slug>` for each of the ten items with a `slug` in `content.json` (for example `/portfolio/eaton-fire`): full description, links, and every image except a logo in a lightbox gallery, with Back to Portfolio. The build writes `dist/portfolio/<slug>.html` with its own title, description, canonical, and OG tags, plus `portfolio/index.html` and a generated `sitemap.xml` (14 URLs; the static `public/sitemap.xml` is gone). The Writing card has no page
+- **Portfolio is a two-column grid** (one column on phones) of cards with a 16:9 thumbnail, the title, a one-line `summary`, and View project. Items with no image show their section icon. Desktop page height went from 5,271px to about 2,900px, phone from 7,608px to about 4,600px
+- **Summaries are drafts.** The ten `summary` lines were written by Claude from the existing descriptions and are Ryan's to rewrite; each is also that page's meta description
+- **Router:** routes are strings (`about`, `portfolio/eaton-fire`); history entries carry `{ route, prev }`; Back goes up one level. Portfolio and project pages swap with a fade and no satellite, and Portfolio keeps its scroll position
+- **Inside a card, the title, text, and buttons are left-aligned**; page titles and section headings stay centered; Trees cards stay centered
+- **About:** two columns with matched 4:3 photos (Background, Professional), then Currently Studying beside Outside of Work, then Skills as a full-width row of three labeled chip groups. The Greenland image is a new 4:3 crop of the data footprint (`wateringreenland-crop.webp`); the old file was 40% nodata black on the right
+- **Trees:** two-column gallery, each photo in a 4:5 frame, facts as a label and value list, photos enlargeable. The portrait photos were 1.26 viewports tall on desktop before; the page went from 3,851px to about 2,200px
+- **One card skin and one button** (`.card`, `.btn`) with shared spacing and type tokens in `global.css`; `pages.css` rewritten around them. Every page title now starts at the same height (the header satellite sits in a fixed-height slot), wide icons render at full height, button arrows are sprite icons (Inter's latin subset has no arrow glyphs), captions are one size, and long subtitles wrap balanced
+- **Thumbnails:** small copies (mostly 840px wide) in `public/images/thumbs/` for grid cards and tree photos (about 1.2MB in place of 3.0MB of full images on those two pages); images carry `width` and `height` in `content.json`
+- **Content page animations are opacity only**; the scale and slide on the header, portrait, and cards and the bouncing back arrow are gone
+- **Phone nav buttons:** fixed label width so the three icons line up
+- **Review pass (2026-12-10):** a click on a new page works as soon as it is rendered (only the second click of a double-click is dropped), and a page fading to the globe ignores clicks; the back button on a project page sits on the text column's left edge; card titles are balanced; About photo pairs stay level when one caption wraps; the farmland image has its white export border trimmed (`classifyingfarmland-trim.webp`); `esc()` also escapes double quotes
+- **Verified:** a headless-browser navigation test (32 checks: history, deep links, scroll restore, lightbox, rapid clicks) and a production build with ten project pages and a 14-URL sitemap
 
 ## Recent Work (2026-12-09)
 
@@ -98,13 +116,17 @@ Major feature pass on the **`/earth` ambient screensaver** (separate entry; home
 - Content polish (audited 2026-06-11 — all 33 referenced images exist on disk; spain_portugal/rocky_mountain "missing images" item was stale):
   - `rocky-mountain` description is the thinnest entry — no named trail/summit/landmark
   - `japan` entry uses `osaka_headshot.webp` but Osaka isn't in its location list ("Tokyo, Kyoto, Hiroshima, Nara")
-  - About page: `wateringreenland.webp` captioned as professional remote-sensing work — could read as CACI-specific
+  - About page: the Greenland image (`wateringreenland-crop.webp`) is captioned as professional remote-sensing work — could read as CACI-specific
 - **Adventures page: hidden, kept.** Ryan is refreshing Travel History to feed it. When it comes back: national parks counter 14 → 16, add Zion (Mar 2026), Bay Area (Jun 2026), Italy (Aug–Sep 2026) panels, and re-add `adventures` to the router, sitemap, 404.html, and satellite config
 - **Eaton Fire card needs a map image**, such as the hot spot or local coefficient map exported from ArcGIS Pro
 - **Wildfire Structure Risk Tool needs a map image.** A risk-scored structure export from ArcGIS Pro would do it; the project files are on the Windows machine
 - **Writing card links.** Pyrogeography and Summit Register are named without links because neither has published. Add `link` fields once posts exist (`pyrogeography.substack.com` and `summitregister.substack.com`)
 - **CSP console error on the live site** comes from an inline script Cloudflare injects (`window.__CF$cv$params`), which `script-src` correctly blocks. Turn off the feature that injects it in the Cloudflare dashboard; not fixable in the repo
 - **Currently Studying card** names one course in progress; it needs a rewrite once the certificate finishes (2026-12-20)
+- **Rewrite the ten portfolio `summary` lines** in `content.json` (drafted by Claude 2026-12-09)
+- **Layout review items not taken (2026-12-09):** one image export carries a baked white margin (`santabarbarafireperimeters.webp`); on the home page a satellite label can touch its sprite at the top and bottom of the orbit (`satellite-orbit.js` uses a fixed label offset); on portrait tablets the orbit labels show alongside the nav buttons
+- **Routing review items not taken (2026-12-10):** after a reload on a page reached by clicking, the in-page Back button rewrites the history entry in place, so the browser's Back then shows the same page once more; `public/404.html` lists the routes by hand and the build does not check it against `routes.js`; project pages share the home `og:image`; the sitemap stamps every URL with the build date
+- **About row two is uneven** (Currently Studying is about twice the length of Outside of Work); the Currently Studying rewrite below will change it
 - **2026-12-09 audit items not taken:** the load-weight tier, and small cleanup bugs (minigame popstate, a double catch, a legend crash, cloud texture retry)
 
 ## Someday / Maybe

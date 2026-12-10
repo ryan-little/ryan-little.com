@@ -42,9 +42,11 @@ State machine: `idle → countdown → active → ending → cooldown`
 
 ### Pages (`src/pages/`)
 
-- **Router:** History API. The build writes `about.html`, `portfolio.html`, and `trees.html` (copies of `index.html` with per-route title, description, canonical, and OG tags, from `scripts/route-pages-plugin.js`), so GitHub Pages serves each route with a 200. `public/404.html` still redirects anything else to the globe. Route names and titles live in `pages/routes.js`.
-- **Transitions:** On satellite click — satellite scales up to match the 200px static page image and animates to `.page-header` position. `measureSatelliteTarget()` briefly renders the target page invisibly to measure the exact bounding rect. Other satellites stagger-fade out. Page crossfades in at 450ms overlap. Return navigation reverses the animation.
-- **Page renderer:** Reads `content.json`, remaps v1 image paths (`assets/images_webp/X` → `/images/X`) at render time. Special-case handling: `TREE_PORTRAIT` set, `TREE_CROP` crop map, portfolio logo auto-detection (via alt text), Methuselah age auto-computation.
+- **Routes:** a route is a string, either a top-level page (`about`, `portfolio`, `trees`) or a project page (`portfolio/<slug>`). A portfolio item in `content.json` gets a project page by having a `slug`; `pages/routes.js` holds the lookups (`listProjects`, `findProject`, `parseRoute`, `parentRoute`, `routeTitle`, `routeDescription`), which take the content as an argument so the build can use them under plain node.
+- **Router:** History API. Every entry the app writes carries `{ route, prev }`, where `prev` is the route that pushed it, so `navigateBack()` (up one level: project page to Portfolio, page to globe) can pop its own entry when the target is behind it and rewrite in place when it is not (a deep link). An unknown project slug falls back to the Portfolio page.
+- **Static pages:** the build writes `about.html`, `portfolio.html`, `trees.html`, `portfolio/<slug>.html` for each project, and `portfolio/index.html` (copies of `index.html` with per-page title, description, canonical, and OG tags, from `scripts/route-pages-plugin.js`), so GitHub Pages serves each URL with a 200. The same plugin writes `sitemap.xml` and fails the build on a duplicate or malformed slug or a project with no summary. `public/404.html` still redirects anything else to the globe.
+- **Transitions:** On satellite click — satellite scales up to match the 200px static page image and animates to `.page-header` position. `measureSatelliteTarget()` briefly renders the target page invisibly to measure the exact bounding rect. Other satellites stagger-fade out. Page crossfades in at 450ms overlap. Return navigation reverses the animation. Moving between Portfolio and a project page has no satellite: `swapPage()` in `main.js` fades the container out, renders the new page, and fades back in, and Portfolio keeps its scroll position across the visit. Links between pages are `<a data-route>` handled by one delegated listener in `main.js`; a modified click opens the real URL in a new tab.
+- **Page renderer:** Reads `content.json`, remaps v1 image paths (`assets/images_webp/X` → `/images/X`) at render time. The Portfolio page is a grid of cards (thumbnail, title, one-line `summary`) linking to project pages; a project page shows the full description, links, and every image except a logo (which sits beside the text) in a lightbox gallery. Grid cards and tree photos load 840px copies from `/images/thumbs/` and fall back to the full image if one is missing. Special-case handling: portfolio logo auto-detection (via alt text), per-tree crop positions (CSS classes `tree-image-<id>`), Methuselah age auto-computation, and an About section with `"layout": "columns"` rendered as labeled chip groups (Skills).
 
 ## Data Flow
 
@@ -54,7 +56,8 @@ State machine: `idle → countdown → active → ending → cooldown`
 4. `transition.js` measures target DOM position, animates satellite exit, fades other satellites
 5. `page-renderer.js` builds page HTML from `content.json`
 6. Page crossfades in; satellites hidden, input blocked
-7. Back navigation: `transition.js` reverses — satellite returns to orbit
+7. A project card click goes through the router to `swapPage()` in `main.js` (fade, render, fade), no satellite
+8. Back navigation: a project page returns to Portfolio the same way; from a top-level page `transition.js` reverses and the satellite returns to orbit
 
 ## Key Patterns
 

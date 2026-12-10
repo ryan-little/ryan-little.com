@@ -15,7 +15,7 @@ Space-themed personal portfolio. 3D Earth globe with orbiting satellite navigati
 
 ```bash
 npm run dev      # Dev server on localhost:8500 (strictPort, no auto-open)
-npm run build    # Production build → dist/ (also emits about/portfolio/trees.html)
+npm run build    # Production build → dist/ (also emits a page per route and per portfolio project, and sitemap.xml)
 npm run preview  # Preview production build on localhost:8501
 ```
 
@@ -39,25 +39,25 @@ src/
     shooting-star.js   # Object pool of 60 shooting stars, edge-spawning
     scoring.js         # Score, combos, localStorage high score
   pages/               # Content pages
-    routes.js          # Route list + titles, shared by the router and the build (no DOM, no node imports)
+    routes.js          # Route list, titles, and project-page lookups (/portfolio/<slug>), shared by the router and the build (no DOM, no node imports)
     router.js          # SPA router (History API; 404.html redirect is the fallback for unknown paths)
     transition.js      # Satellite exit/entrance animations + page crossfade
-    page-renderer.js   # Renders 4 pages from content.json; special-case image handling
+    page-renderer.js   # Renders About, the Portfolio grid, one page per project, and Trees from content.json
   styles/
     global.css         # Base styles, CSS variables, satellite labels, hero animations
-    pages.css          # Content page layouts, card animations, hover effects
+    pages.css          # Content pages: one card skin (.card), one button (.btn), layouts per page
     game.css           # Minigame overlay styles
     transitions.css    # Page transition opacity rules
   data/
-    content.json       # All page content (v1 format; paths remapped at render time)
+    content.json       # All page content (v1 format; paths remapped at render time). A portfolio item with a slug gets its own page
 public/                # Static assets copied verbatim to dist/
   fonts/               # inter-latin.woff2 (variable, 300-700)
   textures/            # NASA Blue Marble (day) + Black Marble (night), 4096×2048; 8k variants for /earth
   satellites/          # satellite1-4.webp (1-3 in orbit; 4 is the hidden Adventures satellite)
   galaxies/            # galaxy1-26.webp (cropped from spritesheet)
-  images/              # Content images (WebP)
+  images/              # Content images (WebP); thumbs/ holds small copies (mostly 840px wide) for grid cards and tree photos
   404.html             # GitHub Pages SPA deep-link redirect
-scripts/               # Build-time Vite plugin: writes dist/<route>.html with per-route head tags
+scripts/               # Build-time Vite plugin: writes dist/<route>.html and dist/portfolio/<slug>.html with per-page head tags, and sitemap.xml
 docs/plans/            # Historical design + implementation plans (read-only reference)
 ```
 
