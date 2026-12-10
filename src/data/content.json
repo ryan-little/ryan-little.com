@@ -516,7 +516,7 @@
         "icon": "compass",
         "content": [
           "Geography has been part of how I read the world since growing up in San Diego, with desert to the east, mountains to the north, and ocean to the west.",
-          "I studied it at UC Santa Barbara, earning a B.A. in Geography with an emphasis in Geographic Information Science and a 3.5 major GPA. Strongest coursework: a three-quarter remote sensing sequence, air photo interpretation through Landsat, LiDAR, and MODIS in QGIS, finishing in R, plus a course on optimization methods for network and location-allocation problems."
+          "I studied it at UC Santa Barbara, earning a B.A. in Geography with an emphasis in Geographic Information Science. Strongest coursework: a three-quarter remote sensing sequence, air photo interpretation through Landsat, LiDAR, and MODIS in QGIS, finishing in R, plus a course on optimization methods for network and location-allocation problems."
         ],
         "image": {
           "webp": "assets/images_webp/geography_graduation.webp",
@@ -547,10 +547,8 @@
         "title": "Currently Studying",
         "icon": "graduation-cap",
         "content": [
-          "Working toward a Graduate Certificate in Spatial Data Science at Penn State, through the World Campus while working full time.",
-          "Coursework so far has covered GIS programming and automation with Python and arcpy, cartography and visualization, geovisual analytics, and geographic information analysis. The first two produced the wildfire projects in my portfolio.",
-          "The current course covers geospatial system analysis and design.",
-          "All fifteen credits carry into Penn State's M.S. in Spatial Data Science, which I plan to start once the certificate confers."
+          "Working toward an M.S. in Spatial Data Science at Penn State while working full time. I earned Penn State's Graduate Certificate in Spatial Data Science first, and all fifteen of its credits carry into the degree.",
+          "The certificate covered GIS programming and automation with Python and arcpy, cartography and visualization, geovisual analytics, geographic information analysis, and geospatial system analysis and design, and the newer wildfire projects in my portfolio came out of that coursework."
         ]
       },
       {
@@ -558,8 +556,7 @@
         "title": "Outside of Work",
         "icon": "mountain",
         "content": [
-          "Hiker and traveler, 16 countries and counting, with a strong preference for national parks and places that take some effort to reach.",
-          "Also into soccer, building computers, server tinkering, and web development.",
+          "Hiking and national parks, building computers, and web development.",
           "Open to geospatial analyst opportunities. Reach out via LinkedIn."
         ]
       },
