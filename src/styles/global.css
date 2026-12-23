@@ -467,6 +467,64 @@ html.page-open #page-container {
     }
 }
 
+/* =============================================
+   NO-SCENE FALLBACK (no WebGL, or the globe failed to load)
+   ============================================= */
+
+.no-scene #scene-container,
+.no-scene #satellite-labels {
+    display: none;
+}
+
+.fallback-note {
+    margin-top: 1.5rem;
+    padding: 0 1.5rem;
+    color: var(--color-text-muted);
+    font-size: var(--fs-body);
+    text-align: center;
+}
+
+.no-scene #mobile-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.no-scene .mobile-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 200px;
+    padding: 0.7rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.no-scene .mobile-nav-item:hover {
+    background: rgba(232, 168, 73, 0.2);
+    border-color: rgba(232, 168, 73, 0.4);
+}
+
+.no-scene .mobile-nav-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.no-scene .mobile-nav-label {
+    width: 4.6em;
+    text-align: left;
+}
+
 @keyframes buttonSlideIn {
     from {
         opacity: 0;

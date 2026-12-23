@@ -33,15 +33,18 @@ let portfolioScrollY = 0;
 // restoration would move the outgoing page mid-fade on Back/Forward.
 history.scrollRestoration = 'manual';
 
-function showFatalError(message) {
-    document.body.innerHTML = `
-        <div style="background:#0a0a1a;color:#e0d8d0;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;padding:2rem;">
-            <div>
-                <h1 style="color:#e8a849;margin-bottom:1rem;">Ryan Little</h1>
-                <p>${message}</p>
-                <p style="margin-top:1rem;"><a href="https://linkedin.com/in/rpdlittle" style="color:#e8a849;">LinkedIn</a> · <a href="https://github.com/ryan-little" style="color:#e8a849;">GitHub</a></p>
-            </div>
-        </div>`;
+// The 3D scene is how the home screen navigates, so without it the nav buttons
+// show at every size. Content pages and deep links don't need the scene.
+function showNoSceneFallback(message) {
+    hideSpinner();
+    document.documentElement.classList.add('no-scene');
+    const note = document.createElement('p');
+    note.className = 'fallback-note';
+    note.textContent = message;
+    document.getElementById('mobile-nav').before(note);
+    document.querySelectorAll('.mobile-nav-item').forEach(link => {
+        link.href = `/${link.dataset.route}`;
+    });
 }
 
 function hideSpinner() {
@@ -156,9 +159,12 @@ initRouter({
 
 // Mobile nav button handlers — same router flow as satellite clicks, no animation
 document.querySelectorAll('.mobile-nav-item').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (event) => {
         const route = btn.dataset.route;
         if (!route) return;
+        // The no-scene fallback gives these an href; modified clicks open it in a new tab
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
         navigateTo(route);
     });
 });
@@ -176,7 +182,7 @@ async function initGlobe() {
         sceneBoot.startRenderer(container);
     } catch (err) {
         console.error('WebGL init failed:', err);
-        showFatalError("Your browser doesn't support WebGL, which this site requires.");
+        showNoSceneFallback("Your browser doesn't support WebGL, so the 3D globe is off.");
         return;
     }
 
@@ -195,9 +201,7 @@ async function initGlobe() {
 
 initGlobe().catch((err) => {
     console.error('Init failed:', err);
-    const spinner = document.getElementById('loading-spinner');
-    if (spinner) spinner.remove();
-    showFatalError('Something went wrong loading the site. Please try refreshing.');
+    showNoSceneFallback('The 3D globe failed to load. Refresh to try again.');
 });
 
 // Service worker: registered here rather than inline so the CSP can drop 'unsafe-inline'

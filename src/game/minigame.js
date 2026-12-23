@@ -10,6 +10,7 @@ let state = 'idle';
 let gameTimer = 0;
 let spawnTimer = 0;
 let visibilityPaused = false;
+let cooldownTimeout = null;
 let _onGameStart = null;
 let _onGameEnd = null;
 
@@ -80,6 +81,7 @@ async function runCountdown() {
     }
     el.innerHTML = `<div class="game-countdown">GO!</div>`;
     await delay(500);
+    showGameUI(); // the countdown overwrote the timer and score elements
     state = 'active';
     gameTimer = GAME_DURATION;
     spawnTimer = 0;
@@ -109,15 +111,25 @@ function update(delta) {
         updateGameUI();
     }
 
+    // A page opened from the end screen must not stay under the game overlay
+    if ((state === 'ending' || state === 'cooldown') && getCurrentRoute()) {
+        resetGame();
+    }
+
     if (state === 'cooldown') {
         gameTimer -= delta;
         if (gameTimer <= 0) {
-            state = 'idle';
-            clearAllStars();
-            hideGameUI();
-            document.body.classList.remove('game-active');
+            resetGame();
         }
     }
+}
+
+function resetGame() {
+    clearTimeout(cooldownTimeout);
+    state = 'idle';
+    clearAllStars();
+    hideGameUI();
+    document.body.classList.remove('game-active');
 }
 
 function endGame() {
@@ -126,7 +138,7 @@ function endGame() {
     clearAllStars();
     showEndScreen();
 
-    setTimeout(() => {
+    cooldownTimeout = setTimeout(() => {
         state = 'cooldown';
         gameTimer = COOLDOWN_DURATION;
     }, 2500);

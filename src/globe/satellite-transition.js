@@ -41,10 +41,20 @@ function cancelSatelliteTransitions() {
     }
 }
 
+// A page is opening, and no mousemove will end the hover: left set, it keeps the
+// satellites paused (and invisible) after browser Back.
+function clearHover() {
+    satState.isHoverPaused = false;
+    satState.hoveredSatellite = null;
+    labelElements.forEach(label => label.classList.remove('hovered'));
+    document.body.style.cursor = 'default';
+}
+
 // Animate satellites out: clicked one scales up + moves to page image position, others reverse-stagger fade
 // targetRect: DOMRect from measuring the .page-satellite element's position (optional)
 export function animateSatelliteExit(clickedSatellite, targetRect = null) {
     cancelSatelliteTransitions();
+    clearHover();
     return new Promise((resolve) => {
         const clickedIndex = clickedSatellite ? satellites.indexOf(clickedSatellite) : -1;
 

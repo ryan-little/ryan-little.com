@@ -106,6 +106,11 @@ function setupControls(canvas) {
 
     canvas.addEventListener('touchend', (e) => {
         if (e.touches.length < 2) lastPinchDist = null;
+        // The finger left after a pinch drags from where it is now
+        if (e.touches.length === 1) {
+            lastX = e.touches[0].clientX;
+            lastY = e.touches[0].clientY;
+        }
         scheduleResume();
     });
 
